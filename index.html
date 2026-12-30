@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Belajar SKB CAT Auditor Ahli Pertama BPKP 2026</title>
+  <meta name="description" content="Dashboard belajar terpadu 3 bulan untuk SKB CAT CPNS 2026 Auditor Ahli Pertama BPKP berbasis 10 Materi Pokok." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Minimal utility helpers that respect injected theme variables */
+    .perspective { perspective: 1000px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .progress-bar { transition: width 0.35s ease; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    input[type="range"] { accent-color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); }
+    /* Responsive font tabular numerals */
+    .tnum { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="text-xs font-medium tracking-wide uppercase text-[var(--muted-foreground)]">
+            Persiapan SKB CAT CPNS 2026 &bull; 3 Bulan (12 Minggu)
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            Dashboard Terpadu Auditor Ahli Pertama BPKP
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Fokus tepat pada <strong class="text-[var(--foreground)]">2 Kemampuan Umum &amp; 8 Kemampuan Khusus</strong> &mdash; dirancang dengan jembatan konsep <strong class="text-[var(--foreground)]">Manajemen &rarr; Audit Lintas Bidang</strong> (keuangan, kinerja, PBJ, aset, TI, bansos, &amp; investigatif).
+          </p>
+        </div>
+
+        <!-- Global KPIs -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0">
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl px-3 py-2.5 text-center">
+            <div id="kpi-roadmap" class="text-lg sm:text-xl font-bold tnum text-[var(--foreground)]">0%</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Roadmap</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl px-3 py-2.5 text-center">
+            <div id="kpi-flash" class="text-lg sm:text-xl font-bold tnum text-[var(--foreground)]">0/36</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Flashcard</div>
+          </div>
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl px-3 py-2.5 text-center">
+            <div id="kpi-cat" class="text-lg sm:text-xl font-bold tnum text-[var(--foreground)]">&mdash;</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Skor CAT</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="Menu Dashboard" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 border-t border-[var(--card-border)]">
+        <button data-tab="roadmap" aria-selected="true" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+          1. Roadmap 12 Minggu
+        </button>
+        <button data-tab="cheatsheet" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+          2. Cheatsheet 10 Topik
+        </button>
+        <button data-tab="flashcard" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+          3. Flashcard (36)
+        </button>
+        <button data-tab="cat" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+          4. Simulasi CAT (50 Soal)
+        </button>
+        <button data-tab="lab" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer whitespace-nowrap">
+          5. Lab Audit Lintas Bidang
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Views -->
+    <main id="main-content" class="min-w-0">
+
+      <!-- TAB 1: ROADMAP 12 MINGGU -->
+      <section id="view-roadmap" class="space-y-4 fade-in">
+        <!-- Bridge Card for Management Background -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--foreground)]">Keunggulan Latar Belakang Manajemen di Dunia Audit Intern</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+                Audit modern bukan cuma hitung angka akuntansi &mdash; ini cara mengaitkan ilmu Manajemen Anda ke 10 materi pokok agar paham lintas bidang.
+              </p>
+            </div>
+            <button id="btn-reset-progress" class="shrink-0 text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+              Reset Progres
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">POAC &rarr; Siklus Audit</div>
+              <p class="text-[var(--muted-foreground)]">Planning &rarr; Audit Plan/PKA. Controlling &rarr; SPIP, pemantauan tindak lanjut, &amp; evaluasi 3E.</p>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">Manajemen Risiko &rarr; RBIA</div>
+              <p class="text-[var(--muted-foreground)]"><em>Likelihood &times; Impact</em> menentukan urutan <em>Audit Universe</em> dan prioritas PKPT tahunan.</p>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">Proses Bisnis &rarr; Lintas Bidang</div>
+              <p class="text-[var(--muted-foreground)]">Pola <em>input&ndash;proses&ndash;output&ndash;outcome</em> berlaku sama di PBJ, bansos, aset/BMD, SDM, maupun TI.</p>
+            </div>
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">Yang Perlu Diperkuat Ekstra</div>
+              <p class="text-[var(--muted-foreground)]">Kode SAIPI, istilah bukti/KKA, asersi keuangan dasar, &amp; mekanisme PBJ/pengadaan sektor publik.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Summary + Filters -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-1 flex-1">
+              <div class="flex items-center justify-between text-sm">
+                <span class="font-semibold text-[var(--foreground)]">Progres Checklist 12 Minggu</span>
+                <span id="roadmap-count" class="font-mono text-xs tnum text-[var(--muted-foreground)]">0 / 36 tugas selesai</span>
+              </div>
+              <div class="w-full h-2.5 bg-[var(--content)] rounded-full overflow-hidden border border-[var(--card-border)]">
+                <div id="roadmap-bar" class="h-full bg-[var(--primary)] progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+              <button data-month="all" class="month-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer whitespace-nowrap">Semua (M1&ndash;M12)</button>
+              <button data-month="1" class="month-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer whitespace-nowrap">Bulan 1</button>
+              <button data-month="2" class="month-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer whitespace-nowrap">Bulan 2</button>
+              <button data-month="3" class="month-filter px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer whitespace-nowrap">Bulan 3</button>
+            </div>
+          </div>
+
+          <div id="roadmap-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CHEATSHEET 10 TOPIK -->
+      <section id="view-cheatsheet" class="hidden space-y-4 fade-in">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--foreground)]">Master Cheatsheet 10 Materi Pokok (Update Regulasi 2025&ndash;2026)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Klik topik untuk membaca rangkuman padat, regulasi terbaru, jembatan Manajemen, dan contoh penerapan lintas bidang.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <input id="cs-search" type="search" placeholder="Cari istilah (mis. GIAS, KKA, 3E)..." class="w-full sm:w-64 px-3 py-1.5 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+              <select id="cs-group" class="px-2.5 py-1.5 text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+                <option value="all">Semua</option>
+                <option value="KU">Kemampuan Umum</option>
+                <option value="KK">Kemampuan Khusus</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Comparison strip: Regulasi Lama vs Terbaru -->
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 overflow-x-auto">
+            <div class="text-xs font-semibold text-[var(--foreground)] mb-2">Wajib Waspada Jebakan Regulasi Lama vs Terbaru (s.d. Akhir 2026)</div>
+            <table class="w-full text-xs text-left min-w-[600px]">
+              <thead>
+                <tr class="text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+                  <th class="py-1.5 pr-3 font-medium">Area</th>
+                  <th class="py-1.5 pr-3 font-medium">Aturan Lama (Dicabut)</th>
+                  <th class="py-1.5 pr-3 font-medium">Aturan Aktif Terbaru</th>
+                  <th class="py-1.5 font-medium">Poin Kunci</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr>
+                  <td class="py-1.5 pr-3 font-medium">Kapabilitas APIP</td>
+                  <td class="py-1.5 pr-3 text-[var(--muted-foreground)]">Perban BPKP 8/2021</td>
+                  <td class="py-1.5 pr-3 font-semibold text-[var(--foreground)]">Perban BPKP 6/2025</td>
+                  <td class="py-1.5 text-[var(--muted-foreground)]">Judul &ldquo;Peningkatan&rdquo;, bobot Peran &amp; Layanan 40%, rujuk GIAS 2024</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-medium">Kelembagaan BPKP</td>
+                  <td class="py-1.5 pr-3 text-[var(--muted-foreground)]">Perpres 192/2014 murni</td>
+                  <td class="py-1.5 pr-3 font-semibold text-[var(--foreground)]">Perpres 2/2025 &amp; Perban 2/2025</td>
+                  <td class="py-1.5 text-[var(--muted-foreground)]">Ada Wakil Kepala, masa jabatan 5 th, 6 Deputi (+Pemberdayaan &amp; Pangan)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-medium">Jabatan Auditor</td>
+                  <td class="py-1.5 pr-3 text-[var(--muted-foreground)]">PermenPAN 220/2008</td>
+                  <td class="py-1.5 pr-3 font-semibold text-[var(--foreground)]">PermenPANRB 48/2022 jo. 1/2023</td>
+                  <td class="py-1.5 text-[var(--muted-foreground)]">AK dari konversi predikat kinerja SKP (PerBKN 3/2023)</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 pr-3 font-medium">Standar Audit</td>
+                  <td class="py-1.5 pr-3 text-[var(--muted-foreground)]">SAIPI 2014</td>
+                  <td class="py-1.5 pr-3 font-semibold text-[var(--foreground)]">SAIPI 2021 (Revisi GIAS 2024 berjalan)</td>
+                  <td class="py-1.5 text-[var(--muted-foreground)]">Atribut 1000&ndash;1300 &amp; Kinerja 2000&ndash;2600; GIAS 2024 berlaku global Jan 2025</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="cs-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div id="cs-list" class="lg:col-span-4 space-y-2"></div>
+          <div id="cs-detail" class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FLASHCARD -->
+      <section id="view-flashcard" class="hidden space-y-4 fade-in">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4 max-w-3xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--foreground)]">Flashcard Hafalan Cepat (36 Kartu)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Klik kartu atau tekan <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">Spasi</kbd> untuk membalik. Gunakan <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">&larr;</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] font-mono">&rarr;</kbd> untuk navigasi.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="fc-filter" class="px-2.5 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer max-w-[200px]">
+                <option value="all">Semua Topik (36)</option>
+                <option value="review">Perlu Ulang Saja</option>
+              </select>
+              <button id="fc-shuffle" class="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90 cursor-pointer">
+                Acak
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] tnum">
+              <span id="fc-meta">Kartu 1 / 36</span>
+              <span id="fc-mastered-label">0 hafal</span>
+            </div>
+            <div class="w-full h-2 bg-[var(--content)] rounded-full overflow-hidden border border-[var(--card-border)]">
+              <div id="fc-bar" class="h-full bg-[var(--success)] progress-bar" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Flip Card -->
+          <div class="perspective cursor-pointer select-none" id="fc-card-wrap" tabindex="0" role="button" aria-label="Balik flashcard">
+            <div id="fc-inner" class="flip-inner">
+              <!-- Front -->
+              <div class="flip-face bg-[var(--content)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span id="fc-topic-front" class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--card-border)] font-medium text-[var(--foreground)]">KU #1</span>
+                  <span id="fc-status-front" class="text-[var(--muted-foreground)]">Belum ditandai</span>
+                </div>
+                <div id="fc-front-text" class="text-lg sm:text-xl font-semibold text-center text-[var(--foreground)] leading-snug py-6"></div>
+                <div class="text-xs text-center text-[var(--muted-foreground)]">Klik untuk melihat jawaban &amp; rujukan</div>
+              </div>
+              <!-- Back -->
+              <div class="flip-face flip-back bg-[var(--card)] border border-[var(--primary)] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span id="fc-topic-back" class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-medium text-[var(--foreground)]">Jawaban</span>
+                  <span id="fc-ref-back" class="font-mono text-[var(--muted-foreground)]">SAIPI</span>
+                </div>
+                <div id="fc-back-text" class="text-sm sm:text-base text-[var(--foreground)] leading-relaxed py-4 whitespace-pre-line"></div>
+                <div id="fc-tip-back" class="text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)] pt-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="fc-prev" class="px-3.5 py-2 rounded-xl text-sm border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:opacity-90">&larr; Sebelumnya</button>
+            <div class="flex items-center gap-2">
+              <button id="fc-mark-review" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-[var(--warning)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:opacity-90">Perlu Ulang</button>
+              <button id="fc-mark-know" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-[var(--success)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">Sudah Hafal</button>
+            </div>
+            <button id="fc-next" class="px-3.5 py-2 rounded-xl text-sm border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:opacity-90">Berikutnya &rarr;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SIMULASI CAT SKB -->
+      <section id="view-cat" class="hidden space-y-4 fade-in">
+        <!-- Setup Screen -->
+        <div id="cat-setup" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5 max-w-4xl mx-auto">
+          <div class="space-y-1">
+            <h2 class="text-lg font-semibold text-[var(--foreground)]">Simulasi CAT SKB Auditor Ahli Pertama (50 Soal HOTS)</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">
+              Setiap topik dari 10 materi pokok memiliki <strong>5 soal pilihan ganda (A&ndash;E)</strong> lintas bidang (Keuangan, Kinerja 3E, PBJ, Aset/BMD, TI, Bansos, &amp; Investigatif), lengkap dengan dasar regulasi dan <em>Sudut Pandang Manajemen</em>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Mode Latihan -->
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4 space-y-3">
+              <div class="font-semibold text-[var(--foreground)]">Mode Latihan per Topik</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Tanpa timer ketat. Pembahasan, rujukan pasal, dan jembatan Manajemen langsung muncul setelah Anda menjawab.</p>
+              <select id="cat-practice-topic" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer"></select>
+              <button id="btn-start-practice" class="w-full py-2.5 rounded-xl text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+                Mulai Latihan
+              </button>
+            </div>
+
+            <!-- Mode Try Out CAT -->
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4 space-y-3">
+              <div class="font-semibold text-[var(--foreground)]">Mode Try Out CAT Berwaktu</div>
+              <p class="text-xs text-[var(--muted-foreground)]">Mirip antarmuka BKN: timer hitung mundur, grid nomor 1&ndash;N, tanda <em>Ragu-ragu</em>, skor akhir &amp; grafik kelemahan per 10 topik.</p>
+              <select id="cat-exam-size" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">
+                <option value="20">Mini Try Out: 20 Soal acak (20 Menit)</option>
+                <option value="50" selected>Try Out Penuh: 50 Soal semua topik (50 Menit)</option>
+              </select>
+              <button id="btn-start-exam" class="w-full py-2.5 rounded-xl text-sm font-semibold border border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-90 transition cursor-pointer">
+                Mulai Try Out CAT
+              </button>
+            </div>
+          </div>
+
+          <!-- History / Error Log Summary -->
+          <div id="cat-history-box" class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4 space-y-2 hidden">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold text-[var(--foreground)]">Riwayat &amp; Error Log Terakhir</div>
+              <button id="btn-open-errorlog" class="text-xs px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer hover:opacity-90">Latih Ulang Soal Salah</button>
+            </div>
+            <div id="cat-history-text" class="text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+        </div>
+
+        <!-- Active Quiz Screen -->
+        <div id="cat-active" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+              <div class="flex items-center gap-2 text-xs">
+                <span id="cat-mode-badge" class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] font-semibold text-[var(--foreground)]">Mode</span>
+                <span id="cat-topic-badge" class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">Topik</span>
+                <span id="cat-domain-badge" class="px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)]">Bidang</span>
+              </div>
+              <div id="cat-timer" class="font-mono text-sm font-bold tnum px-3 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hidden">50:00</div>
+            </div>
+
+            <div class="space-y-2">
+              <div id="cat-q-num" class="text-xs font-semibold text-[var(--muted-foreground)]">Soal 1 dari 50</div>
+              <div id="cat-q-text" class="text-sm sm:text-base font-medium leading-relaxed text-[var(--foreground)]"></div>
+            </div>
+
+            <div id="cat-options" class="space-y-2.5"></div>
+
+            <!-- Instant Explanation (Practice Mode or Review) -->
+            <div id="cat-explanation" class="hidden bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4 space-y-2 text-sm"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--card-border)]">
+              <div class="flex items-center gap-2">
+                <button id="cat-prev" class="px-3.5 py-2 rounded-xl text-sm border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">&larr; Sebelumnya</button>
+                <button id="cat-doubt" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-[var(--warning)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">Ragu-ragu</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="cat-next" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Simpan &amp; Lanjut &rarr;</button>
+                <button id="cat-finish" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-[var(--success)] text-[var(--primary-foreground)] cursor-pointer">Selesai</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BKN-Style Question Grid Navigator -->
+          <aside class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 h-fit">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold text-[var(--foreground)]">Navigasi Nomor</div>
+              <button id="cat-quit" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Kembali</button>
+            </div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[var(--success)] inline-block"></span> Dijawab</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[var(--warning)] inline-block"></span> Ragu</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-[var(--content)] border border-[var(--border)] inline-block"></span> Belum</span>
+            </div>
+            <div id="cat-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto pr-1"></div>
+          </aside>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="cat-result" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[var(--card-border)]">
+            <div class="space-y-1">
+              <div class="text-xs uppercase font-medium text-[var(--muted-foreground)]">Hasil Evaluasi Simulasi CAT</div>
+              <h2 id="res-headline" class="text-2xl font-bold text-[var(--foreground)] tnum">Skor: 0%</h2>
+              <p id="res-sub" class="text-sm text-[var(--muted-foreground)]"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="res-review-wrong" class="px-4 py-2 rounded-xl text-sm font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">Tinjau Jawaban Salah</button>
+              <button id="res-back-setup" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Sesi Baru</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-sm font-semibold text-[var(--foreground)]">Diagnostik Penguasaan per Topik</div>
+            <div id="res-breakdown" class="space-y-2"></div>
+          </div>
+
+          <div id="res-review-list" class="space-y-3 pt-2 border-t border-[var(--card-border)]"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: LAB AUDIT LINTAS BIDANG -->
+      <section id="view-lab" class="hidden space-y-4 fade-in">
+        <!-- Mini-Lab 1: Risk Matrix & Audit Plan Priority -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-semibold text-[var(--foreground)]">Lab A: Simulator Prioritas <em>Audit Plan</em> (Matriks Risiko Inheren &rarr; Residual)</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              Pilih bidang pengawasan pemerintah, lalu geser skor <strong>Kemungkinan (Likelihood)</strong>, <strong>Dampak (Impact)</strong>, dan <strong>Efektivitas Kontrol (SPIP)</strong> untuk melihat cara Auditor menentukan prioritas PKPT &amp; jenis layanan (<em>Assurance</em> vs <em>Consulting</em>).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 space-y-4">
+              <div>
+                <label for="lab-domain" class="block text-xs font-medium text-[var(--muted-foreground)] mb-1">Pilih Objek di <em>Audit Universe</em></label>
+                <select id="lab-domain" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+                  <option value="pbj">PBJ Konstruksi / Infrastruktur</option>
+                  <option value="bansos">Penyaluran Bantuan Sosial (Bansos)</option>
+                  <option value="ti">Keamanan &amp; Hak Akses Sistem TI</option>
+                  <option value="aset">Pengelolaan Barang Milik Negara/Daerah (BMD)</option>
+                  <option value="keu">Laporan Keuangan &amp; Kinerja Program</option>
+                </select>
+              </div>
+              <div class="space-y-3 bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4">
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-[var(--foreground)] font-medium">Kemungkinan Terjadi (Likelihood)</span>
+                    <span id="lab-l-val" class="font-mono tnum font-semibold">4</span>
+                  </div>
+                  <input id="lab-l" type="range" min="1" max="5" value="4" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-[var(--foreground)] font-medium">Dampak (Keuangan / Layanan / Reputasi)</span>
+                    <span id="lab-i-val" class="font-mono tnum font-semibold">5</span>
+                  </div>
+                  <input id="lab-i" type="range" min="1" max="5" value="5" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-[var(--foreground)] font-medium">Efektivitas Pengendalian Intern (SPIP)</span>
+                    <span id="lab-c-val" class="font-mono tnum font-semibold">2 (Lemah)</span>
+                  </div>
+                  <input id="lab-c" type="range" min="1" max="5" value="2" class="w-full" />
+                </div>
+              </div>
+              <div id="lab-recommendation" class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-4 space-y-1.5 text-sm"></div>
+            </div>
+
+            <!-- 5x5 Matrix -->
+            <div class="lg:col-span-6 space-y-2">
+              <div class="text-xs font-medium text-[var(--muted-foreground)] flex justify-between">
+                <span>Peta Risiko 5&times;5 (Sumbu Y = Kemungkinan, Sumbu X = Dampak)</span>
+                <span class="font-mono">I = Inheren &bull; R = Residual</span>
+              </div>
+              <div id="lab-matrix" class="grid grid-cols-5 gap-1.5"></div>
+              <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)] pt-1">
+                <span>Skor 1&ndash;4: Rendah</span>
+                <span>Skor 5&ndash;9: Sedang</span>
+                <span>Skor 10&ndash;16: Tinggi</span>
+                <span>Skor 17&ndash;25: Ekstrem</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini-Lab 2: Bedah Kasus 5 Unsur Temuan Lintas Bidang -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-[var(--foreground)]">Lab B: Bedah 5 Unsur Temuan &amp; Hierarki Bukti Lintas Bidang</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Latihan berpikir seperti <strong>Auditor Ahli Pertama (Anggota Tim)</strong> saat menyusun KKA dari berbagai bidang pengawasan.</p>
+            </div>
+            <div id="lab-case-btns" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div id="lab-case-body" class="space-y-3"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-xs text-[var(--muted-foreground)] text-center py-3 border-t border-[var(--card-border)]">
+      Disusun merujuk regulasi aktif s.d. Desember 2026: PP 60/2008, Perpres 2/2025, Perban BPKP 5/2021, 5/2023, 2/2025, 3/2025, 6/2025, SAIPI 2021, KE-AIPI 2014, PP-AIPI 2018, &amp; referensi GIAS 2024. Progres tersimpan otomatis di browser.
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SAFE STORAGE WRAPPER
+    // =========================================================================
+    const STORAGE_KEY = 'skb_auditor_BPKP_2026_v1';
+    let state = {
+      roadmapDone: {},      // { "m1-t1": true }
+      fcStatus: {},         // { cardId: "know" | "review" }
+      catHistory: [],       // [{ date, mode, score, total, perTopic }]
+      wrongIds: []          // question ids answered wrong most recently
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign(state, parsed);
+        }
+      } catch (e) { /* sandboxed storage fallback */ }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateKPIs();
+    }
+
+    // =========================================================================
+    // DATA: 10 MASTER TOPICS (EXACTLY MATCHING USER'S IMAGE)
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: 'ku1', group: 'KU', code: 'KU #1',
+        title: 'Standar Audit',
+        regs: ['SAIPI 2021 (PER-01/AAIPI/DPN/2021)', 'KP3IP AAIPI', 'GIAS 2024 (IIA)'],
+        bridge: 'Di Manajemen ada SOP & ISO mutu. Di audit intern pemerintah, standar mutunya adalah SAIPI (sedang harmonisasi ke GIAS 2024).',
+        summary: [
+          'KP3IP mencakup 4 komponen: Definisi, Prinsip Dasar, Standar (SAIPI), dan Kode Etik.',
+          'Standar Atribut (1000–1300) mengatur karakter organisasi & individu: 1000 Piagam Pengawasan Intern, 1100 Independensi & Objektivitas, 1200 Kecakapan & Kecermatan Profesional, 1300 Program Penjaminan & Peningkatan Kualitas (QAIP; penilaian ekstern min. 1× dalam 5 tahun).',
+          'Standar Kinerja (2000–2600) mengatur mutu proses: 2000 Pengelolaan, 2100 Sifat Dasar (GRC), 2200 Perencanaan Penugasan, 2300 Pelaksanaan (2330 Dokumentasi/KKA), 2400 Komunikasi Hasil, 2500 Pemantauan Tindak Lanjut, 2600 Komunikasi Penerimaan Risiko.',
+          'Pernyataan kesesuaian dalam laporan (“dilaksanakan sesuai SAIPI”) hanya sah bila didukung hasil QAIP.',
+          'Pembeda penting: SAIPI = audit intern pemerintah (APIP), SPKN = audit ekstern negara (BPK), SA IAPI = akuntan publik/swasta.'
+        ],
+        domains: 'Keuangan (reviu LK), Kinerja (audit 3E), TI (audit sistem), PBJ (probity audit), & Investigatif — semuanya wajib mematuhi standar profesi yang sama sesuai sifat penugasannya.',
+        traps: [
+          'Menukar cakupan Standar Atribut (1000) vs Standar Kinerja (2000).',
+          'Mengira APIP memakai SPKN — padahal APIP memakai SAIPI (kecuali diatur lain oleh regulasi khusus).',
+          'Lupa bahwa penilaian kualitas eksternal wajib minimal sekali dalam 5 tahun.'
+        ]
+      },
+      {
+        id: 'ku2', group: 'KU', code: 'KU #2',
+        title: 'Kode Etik dan Pedoman Perilaku',
+        regs: ['KE-AIPI (KEP-005/AAIPI/DPN/2014)', 'PP-AIPI (KEP-063/AAIPI/DPN/2018)'],
+        bridge: 'Mirip etika bisnis & corporate governance di Manajemen, tetapi jauh lebih ketat karena menyangkut kepercayaan publik dan uang negara.',
+        summary: [
+          '6 Prinsip Etika APIP: (1) Integritas, (2) Objektivitas, (3) Kerahasiaan, (4) Kompetensi, (5) Akuntabel (khas sektor publik), dan (6) Perilaku Profesional (khas sektor publik).',
+          'Empat area aturan perilaku: perilaku individu, dalam organisasi, hubungan sesama auditor, dan hubungan dengan auditan.',
+          'Larangan tegas: menerima gratifikasi terkait jabatan (jika tak terhindarkan lapor KPK), mengawasi di luar surat tugas, terlibat politik praktis, mengungkapkan rahasia tanpa kewenangan, dan mengambil alih keputusan manajemen.',
+          'Penanganan pelanggaran: diperiksa Komite/Majelis Kode Etik sementara (min. 5 orang), diklasifikasikan ringan/sedang/berat, dan sanksi dijatuhkan pimpinan APIP (teguran tertulis, pemberhentian dari tim, atau tidak diberi penugasan sementara).'
+        ],
+        domains: 'Di PBJ rawan gratifikasi/suap rekanan; di audit TI rawan kebocoran data sensitif (kerahasiaan); di audit kinerja/keuangan rawan konflik kepentingan keluarga/mantan unit kerja (objektivitas).',
+        traps: [
+          'Mengira prinsip kode etik hanya 4 (versi IIA lama) — KE-AIPI punya 6 prinsip.',
+          'Membingungkan Integritas (jujur, utuh, taat hukum) vs Objektivitas (netral, bebas konflik kepentingan).',
+          'Mengira Ketua Tim yang menjatuhkan sanksi kode etik — yang menjatuhkan adalah Pimpinan APIP atas rekomendasi Komite/Majelis Kode Etik.'
+        ]
+      },
+      {
+        id: 'kk1', group: 'KK', code: 'KK #1',
+        title: 'Peran Internal Audit Layanan Audit: Assurance & Consulting',
+        regs: ['PP 60/2008 Ps. 11 & 48', 'Perban BPKP 6/2025', 'SAIPI 2021'],
+        bridge: 'Mirip konsultan manajemen internal sekaligus fungsi quality assurance independen — membantu organisasi mencapai sasaran, bukan mencari-cari kesalahan.',
+        summary: [
+          '3 Peran APIP Efektif (PP 60/2008 Ps. 11): (1) keyakinan memadai atas ketaatan & 3E, (2) peringatan dini (early warning) & efektivitas manajemen risiko, (3) memelihara & meningkatkan tata kelola.',
+          'Layanan Asurans (3 pihak: auditan, APIP, pengguna laporan): penilaian objektif atas bukti untuk memberikan simpulan/pendapat independen. Bentuknya: Audit, Reviu, Evaluasi, Pemantauan.',
+          'Layanan Konsultansi (2 pihak: APIP & klien/manajemen): advis, bimtek, sosialisasi, fasilitasi yang sifat & ruang lingkupnya disepakati bersama — TANPA mengambil alih tanggung jawab pengambilan keputusan manajemen.',
+          'Evolusi peran APIP: watchdog (deteksi salah) → catalyst (perbaikan proses) → trusted advisor (foresight strategis). Di Perban BPKP 6/2025, elemen Kualitas Peran & Layanan berbobot paling besar (40%).'
+        ],
+        domains: 'Asurans contoh: audit kinerja program stunting, reviu LKPD, evaluasi SAKIP. Konsultansi contoh: pendampingan penyusunan risk register, bimtek SPIP, probity advice awal PBJ.',
+        traps: [
+          'Menetapkan kebijakan/risk appetite atau menandatangani persetujuan operasional atas nama manajemen — itu MELANGGAR peran audit intern.',
+          'Salah mengelompokkan jumlah pihak: Asurans = 3 pihak, Konsultansi = 2 pihak.'
+        ]
+      },
+      {
+        id: 'kk2', group: 'KK', code: 'KK #2',
+        title: 'Audit Plan, Audit Universe, dan Audit Program',
+        regs: ['SAIPI 2010 & 2200', 'Pedoman Perencanaan Audit Berbasis Risiko AAIPI'],
+        bridge: 'Sama persis seperti hierarki Strategic Planning di Manajemen: peta pasar (Universe) → rencana tahunan prioritas (Plan/PKPT) → SOP aksi lapangan (Program/PKA).',
+        summary: [
+          'Audit Universe (Peta Objek Pengawasan): daftar menyeluruh seluruh unit, proses bisnis, program, proyek, dan sistem TI yang berpotensi diawasi.',
+          'Audit Plan / PKPT (Program Kerja Pengawasan Tahunan): prioritas objek yang dipilih dari Audit Universe berdasarkan penilaian risiko (risk scoring), mandat pimpinan, & ketersediaan sumber daya (SDM, anggaran, waktu).',
+          'Audit Program / PKA: dokumen operasional per penugasan yang merinci tujuan audit, kriteria, ruang lingkup, teknik/prosedur pengujian langkah demi langkah, sampel, estimasi waktu, dan penanggung jawab.',
+          'Peran Auditor Ahli Pertama (Anggota Tim): menjalankan langkah prosedur pada PKA & mendokumentasikan hasilnya di KKA.'
+        ],
+        domains: 'Audit Universe di Pemda/K/L mencakup: Dinas Kesehatan (bansos/alat kesehatan), Dinas PUPR (PBJ konstruksi), BPKAD (laporan keuangan & aset), Diskominfo (keamanan TI), dsb.',
+        traps: [
+          'Terbalik urutan: yang benar selalu Audit Universe → Pemeringkatan Risiko → Audit Plan (PKPT) → Audit Program (PKA).',
+          'Mengira PKA dibuat sebelum risiko dinilai atau sama dengan PKPT.'
+        ]
+      },
+      {
+        id: 'kk3', group: 'KK', code: 'KK #3',
+        title: 'Governance, Risk, and Control (GRC)',
+        regs: ['PP 60/2008 (SPIP)', 'Perban BPKP 5/2021', 'COSO ICIF/ERM & ISO 31000', 'Three Lines Model (IIA)'],
+        bridge: 'Ini rumah asli anak Manajemen! Corporate governance, enterprise risk management, dan pengendalian internal disatukan dalam satu sistem terpadu.',
+        summary: [
+          'Governance (Tata Kelola): struktur & proses mengarahkan dan memantau organisasi (transparansi, akuntabilitas, integritas, efektivitas).',
+          'Risk (Manajemen Risiko): penetapan konteks → identifikasi → analisis (kemungkinan × dampak) → evaluasi → perlakuan/mitigasi (avoid, reduce/mitigate, share/transfer, accept). Kenali beda risiko inheren (sebelum kontrol) vs residual (setelah kontrol), serta risk appetite vs risk tolerance.',
+          'Control (SPIP - PP 60/2008): 5 unsur (Lingkungan Pengendalian, Penilaian Risiko, Kegiatan Pengendalian, Informasi & Komunikasi, Pemantauan) untuk 4 tujuan (efektivitas/efisiensi, keandalan laporan keuangan, pengamanan aset, ketaatan).',
+          'SPIP Terintegrasi (Perban BPKP 5/2021): 3 komponen penilaian (Penetapan Tujuan, Struktur & Proses, Pencapaian Tujuan) yang menyatukan SPIP, MRI, IEPK, & Kapabilitas APIP.',
+          'Model Tiga Lini (Three Lines Model): Lini 1 = operasional/pemilik risiko, Lini 2 = kepatuhan & MR, Lini 3 = APIP independen.'
+        ],
+        domains: 'Di semua bidang! Contoh: pemisahan tugas (SoD) antara pemesan–penerima–pembayar di PBJ & keuangan; kontrol akses/backup di TI; verifikasi penerima di program bansos.',
+        traps: [
+          'Mengira Lini 2 (unit manajemen risiko) atau Lini 3 (APIP) adalah pemilik risiko — pemilik risiko tetap Lini 1 (manajemen operasional).',
+          'Menukar risiko inheren vs residual.'
+        ]
+      },
+      {
+        id: 'kk4', group: 'KK', code: 'KK #4',
+        title: 'Risiko Fraud',
+        regs: ['ACFE Fraud Tree', 'Teori Triangle / Diamond / Pentagon', 'IEPK (Perban BPKP 5/2021)'],
+        bridge: 'Dalam perilaku organisasi & kepemimpinan, fraud muncul saat sistem memberi celah, insentif menekan, dan budaya etis lemah.',
+        summary: [
+          'Beda tegas Error vs Fraud: Error = ketidaksengajaan; Fraud = tindakan disengaja untuk keuntungan tidak sah / menimbulkan kerugian.',
+          'Teori Penyebab: Fraud Triangle (tekanan, kesempatan, rasionalisasi) → Fraud Diamond (+kapabilitas/posisi) → Fraud Pentagon (+arogansi/ego).',
+          'ACFE Fraud Tree (3 cabang utama): (1) Korupsi (konflik kepentingan, suap, gratifikasi ilegal, pemerasan), (2) Penyalahgunaan Aset / Asset Misappropriation (pencurian kas, skimming, klaim fiktif, pemakaian kendaraan dinas pribadi), (3) Kecurangan Laporan Keuangan (manipulasi pendapatan/aset, menyembunyikan kewajiban).',
+          'Pengendalian fraud: pencegahan (anti-fraud culture, SoD, IEPK), deteksi (data analytics, red flags, audit investigatif), respons (investigasi, WBS/whistleblowing system, pelimpahan ke APH bila perlu).'
+        ],
+        domains: 'PBJ: persekongkolan tender, mark-up HPS, spesifikasi mengarah merek tertentu. Bansos: penerima fiktif. Aset: penghapusan/aset fiktif. Perjalanan dinas: SPJ fiktif/ganda.',
+        traps: [
+          'Mengira penyalahgunaan wewenang/suap masuk Asset Misappropriation — itu cabang Corruption.',
+          'Lupa bahwa auditor tidak boleh gegabah menuduh “korupsi/tindak pidana” tanpa bukti cukup & kompetensi penugasan investigatif/PKKN.'
+        ]
+      },
+      {
+        id: 'kk5', group: 'KK', code: 'KK #5',
+        title: 'Proses Bisnis dan Risiko',
+        regs: ['COSO ICIF', 'ISO 31000', 'SAIPI 2210', 'Peta Proses Bisnis Instansi'],
+        bridge: 'Sama seperti Value Chain & Business Process Mapping di Manajemen Operasional: petakan alur kerja untuk menemukan titik rawan (bottleneck & risk point).',
+        summary: [
+          'Kerangka analisis lintas bidang: Input → Proses/Aktivitas → Output → Outcome. Pada tiap tahap identifikasi: siapa pelakunya, dokumen apa yang dihasilkan, risiko apa yang mungkin terjadi, dan kontrol kunci (key control) apa yang seharusnya ada.',
+          'Prinsip kontrol kunci universal: Otorisasi, Pemisahan Tugas (SoD), Rekonsiliasi berkala, Dokumentasi/jejak audit, Pengamanan fisik & digital, serta Reviu/supervisi berjenjang.',
+          'Jika terjadi kelemahan desain kontrol (kebijakan tidak ada/salah), risiko tinggi walau pegawai patuh. Jika kelemahan implementasi (SOP ada tapi tidak dijalankan), perlu penguatan supervisi & pemantauan.'
+        ],
+        domains: 'Penerapan cepat 4 bidang: (1) PBJ: Perencanaan → HPS → Pemilihan → Kontrak → Serah Terima. (2) Aset/BMD: Perolehan → Pencatatan → Pemanfaatan → Penghapusan. (3) Keuangan/Belanja: DPA → Komitmen → Verifikasi → SPP/SPM/SP2D → LPJ. (4) TI: Perubahan sistem → Hak akses → Backup/DRP.',
+        traps: [
+          'Mencampuradukkan kelemahan desain kontrol vs kelemahan efektivitas operasional (implementasi).',
+          'Mengabaikan risiko pada tahap perencanaan (mis. mark-up HPS sejak awal PBJ).'
+        ]
+      },
+      {
+        id: 'kk6', group: 'KK', code: 'KK #6',
+        title: 'Penerapan Metodologi Pengawasan',
+        regs: ['Panduan Audit Kinerja/ATT/Reviu/Konsultansi (AAIPI)', 'SAIPI 2200–2500'],
+        bridge: 'Mirip metodologi riset bisnis (perumusan masalah, sampling, pengumpulan data, analisis, kesimpulan & saran), namun terikat bukti dan kriteria hukum.',
+        summary: [
+          'Jenis Penugasan: Audit Kinerja (3E: Ekonomis=input/biaya, Efisien=output/input, Efektif=outcome/tujuan), Audit Ketaatan, Audit Tujuan Tertentu (ATT)/Investigatif, Reviu (keyakinan terbatas lewat penelusuran, analitis, permintaan keterangan — TANPA uji substantif/fisik penuh), Evaluasi, dan Pemantauan.',
+          'Teknik Audit: observasi, inspeksi fisik, konfirmasi pihak ketiga, wawancara, prosedur analitis, reperformance (hitung ulang), rekonsiliasi, vouching (uji keberadaan dari catatan→bukti), tracing (uji kelengkapan dari bukti→catatan).',
+          'Sampling: Statistik (berbasis probabilitas, dapat digeneralisasi ke populasi) vs Non-statistik (berbasis pertimbangan profesional).',
+          '5 Unsur Temuan: Kondisi (fakta aktual), Kriteria (aturan/tolok ukur seharusnya), Sebab (akar masalah), Akibat (dampak), dan Rekomendasi (solusi terukur ke akar sebab).'
+        ],
+        domains: 'Bila soal bertanya “cek apakah seluruh kwitansi sudah dicatat di buku kas” → Tracing (kelengkapan). Jika “cek apakah angka di buku kas benar ada kwitansinya” → Vouching (keberadaan).',
+        traps: [
+          'Tertukar antara Ekonomis, Efisien, dan Efektif.',
+          'Tertukar antara Vouching vs Tracing.',
+          'Mengira Reviu melakukan inspeksi fisik mendalam seperti audit penuh.'
+        ]
+      },
+      {
+        id: 'kk7', group: 'KK', code: 'KK #7',
+        title: 'Buku Audit dan KKA',
+        regs: ['SAIPI 2330 (Dokumentasi Penugasan)', 'Pedoman Kendali Mutu & KKA APIP'],
+        bridge: 'Mirip arsip proyek & dokumentasi keputusan di Manajemen: jika tidak terdokumentasi di KKA, secara profesi dianggap tidak pernah dikerjakan.',
+        summary: [
+          'Kertas Kerja Audit (KKA): catatan prosedur, bukti yang diperoleh, analisis, dan simpulan auditor. Fungsi: dasar penyusunan LHP, alat reviu berjenjang (Ketua Tim → Dalnis → Dalmut), bukti ketaatan standar, & referensi penugasan mendatang.',
+          'Syarat KKA yang baik: lengkap, akurat, jelas, ringkas, rapi, punya indeks & referensi silang (cross-referencing), serta keterangan simbol tick mark.',
+          'Buku/Berkas Audit: (1) Berkas Permanen (Permanent File) = dokumen berlaku jangka panjang (dasar hukum, struktur organisasi, SOP tetap, kontrak multi-tahun). (2) Berkas Kini (Current File) = dokumen khusus penugasan tahun berjalan (ST, PKA, KKA pengujian, BA klarifikasi, draf LHP).',
+          'Bukti Audit: wajib Cukup (kuantitas/jumlah) & Kompeten/Tepat (kualitas: relevan & andal). Bukti paling andal umumnya: pengetahuan langsung/fisik auditor & konfirmasi eksternal independen > dokumen internal > keterangan lisan.'
+        ],
+        domains: 'Contoh bukti lintas bidang: fisik jalan (core drill/opname), konfirmasi bank/rekanan (eksternal), log sistem TI asli (forensik digital), berita acara serah terima & faktur.',
+        traps: [
+          'Menukar definisi Cukup (kuantitas) vs Kompeten (kualitas: relevan & andal).',
+          'Memasukkan Surat Tugas atau KKA pengujian tahun berjalan ke Berkas Permanen (seharusnya Berkas Kini).',
+          'Mengira KKA boleh bebas dibawa pulang/disebarkan tanpa izin (terikat kerahasiaan & kendali akses).'
+        ]
+      },
+      {
+        id: 'kk8', group: 'KK', code: 'KK #8',
+        title: 'Perubahan Metodologi Pengawasan Audit Intern',
+        regs: ['Perban BPKP 6/2025', 'GIAS 2024', 'Arah Revisi SAIPI AAIPI 2026'],
+        bridge: 'Sama seperti transformasi digital & Agile Management: organisasi bergerak cepat, sehingga auditor tidak bisa lagi hanya memeriksa “spion belakang” setahun sekali.',
+        summary: [
+          'Pergeseran Paradigma: dari compliance/post-audit berbasis sampel kecil → pengawasan berbasis risiko (RBIA), proaktif/real-time, dan berorientasi dampak/outcome & pandangan ke depan (foresight).',
+          'Agile Internal Audit: siklus iteratif pendek (sprint), kolaborasi intensif dengan manajemen, pelaporan cepat untuk isu berisiko tinggi (tanpa menunggu audit selesai berbulan-bulan).',
+          'Teknologi Pengawasan: Data Analytics / TABK (uji 100% populasi transaksi, deteksi anomali), Continuous Auditing & Continuous Monitoring (CACM), serta Remote Audit.',
+          'Pembaharuan Standar & Model: GIAS 2024 (berlaku global 9 Jan 2025; 5 domain, 15 prinsip, 52 standar) menjadi rujukan Perban BPKP 6/2025 (Level 1 Rintisan s.d. Level 5 Optimal; bobot 80% pada kualitas layanan, penugasan, & manajemen pengawasan) dan revisi SAIPI.'
+        ],
+        domains: 'CACM di bansos/penggajian memantau duplikasi NIK/rekening secara otomatis; Data Analytics di PBJ mendeteksi pola pemenang berulang/bid rigging; Agile Audit relevan pada program prioritas nasional yang cepat berubah.',
+        traps: [
+          'Mengira Agile Audit mengorbankan independensi atau melewati standar — Agile tetap mematuhi SAIPI/QAIP.',
+          'Menyebut 5 level Perban BPKP 6/2025 dengan nama lama — nama barunya: Rintisan, Terstruktur, Memadai, Terintegrasi, Optimal.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // DATA: 12-WEEK ROADMAP (36 CHECKABLE TASKS)
+    // =========================================================================
+    const ROADMAP = [
+      { week: 1, month: 1, topic: 'KU #1: Standar Audit', tasks: [
+        { id: 'm1-1', text: 'Pahami 4 komponen KP3IP & beda SAIPI vs SPKN vs SA IAPI' },
+        { id: 'm1-2', text: 'Hafalkan struktur kode SAIPI Atribut 1000–1300 & Kinerja 2000–2600' },
+        { id: 'm1-3', text: 'Catat garis besar GIAS 2024 (5 domain, 15 prinsip, 52 standar) & kerjakan 5 soal KU #1' }
+      ]},
+      { week: 2, month: 1, topic: 'KU #2: Kode Etik & Pedoman Perilaku', tasks: [
+        { id: 'm2-1', text: 'Kuasai 6 prinsip KE-AIPI (terutama 2 tambahan sektor publik)' },
+        { id: 'm2-2', text: 'Pelajari aturan hubungan sesama auditor, auditan, gratifikasi, & sanksi Majelis Kode Etik' },
+        { id: 'm2-3', text: 'Tuntaskan flashcard KU #1–#2 dan latihan 5 soal kasus etika' }
+      ]},
+      { week: 3, month: 1, topic: 'KK #1: Assurance & Consulting', tasks: [
+        { id: 'm3-1', text: 'Kuasai PP 60/2008 Ps. 11 (3 peran APIP) & Ps. 48 (kegiatan pengawasan)' },
+        { id: 'm3-2', text: 'Buat perbandingan tegas Asurans (3 pihak) vs Konsultansi (2 pihak)' },
+        { id: 'm3-3', text: 'Pelajari elemen Kualitas Peran & Layanan (40%) pada Perban BPKP 6/2025' }
+      ]},
+      { week: 4, month: 1, topic: 'KK #2: Audit Universe, Plan, Program', tasks: [
+        { id: 'm4-1', text: 'Pahami urutan Audit Universe → Risk Scoring → PKPT → PKA' },
+        { id: 'm4-2', text: 'Coba Lab A (Matriks Risiko 5×5) untuk 5 bidang instansi berbeda' },
+        { id: 'm4-3', text: 'Evaluasi Bulan 1: kerjakan Mini Try Out CAT (20 soal)' }
+      ]},
+      { week: 5, month: 2, topic: 'KK #3: Governance, Risk & Control', tasks: [
+        { id: 'm5-1', text: 'Review 5 unsur & 4 tujuan SPIP (PP 60/2008) + kaitkan ke COSO' },
+        { id: 'm5-2', text: 'Kuasai SPIP Terintegrasi (SPIP, MRI, IEPK, Kapabilitas APIP — Perban 5/2021)' },
+        { id: 'm5-3', text: 'Pahami Three Lines Model (Lini 1, 2, 3) & batas peran APIP' }
+      ]},
+      { week: 6, month: 2, topic: 'KK #4: Risiko Fraud & KK #5: Proses Bisnis', tasks: [
+        { id: 'm6-1', text: 'Hafal Fraud Triangle/Diamond/Pentagon & 3 cabang ACFE Fraud Tree' },
+        { id: 'm6-2', text: 'Petakan proses bisnis & kontrol kunci PBJ, Bansos, Aset/BMD, dan Keuangan' },
+        { id: 'm6-3', text: 'Kerjakan soal KK #3, #4, #5 di Simulasi CAT' }
+      ]},
+      { week: 7, month: 2, topic: 'KK #6: Penerapan Metodologi Pengawasan', tasks: [
+        { id: 'm7-1', text: 'Bedakan Audit Kinerja (3E), Ketaatan, ATT, Reviu, Evaluasi, & Pemantauan' },
+        { id: 'm7-2', text: 'Kuasai teknik audit (vouching vs tracing, konfirmasi, analitis, sampling)' },
+        { id: 'm7-3', text: 'Bedah Lab B (5 unsur temuan: Kondisi, Kriteria, Sebab, Akibat, Rekomendasi)' }
+      ]},
+      { week: 8, month: 2, topic: 'KK #7: Buku Audit/KKA & KK #8: Perubahan Metodologi', tasks: [
+        { id: 'm8-1', text: 'Kuasai Berkas Permanen vs Kini, indeks/tick mark KKA, & hierarki bukti audit' },
+        { id: 'm8-2', text: 'Pahami RBIA, Agile Audit, Data Analytics/TABK, & CACM' },
+        { id: 'm8-3', text: 'Review 5 level & bobot 5 elemen Perban BPKP 6/2025' }
+      ]},
+      { week: 9, month: 3, topic: 'Simulasi Penuh #1 & Error Log', tasks: [
+        { id: 'm9-1', text: 'Kerjakan Try Out Penuh 50 soal (50 menit tanpa membuka catatan)' },
+        { id: 'm9-2', text: 'Catat 3 topik dengan skor terendah dari grafik diagnostik' },
+        { id: 'm9-3', text: 'Baca ulang pembahasan seluruh soal salah & tandai flashcard “Perlu Ulang”' }
+      ]},
+      { week: 10, month: 3, topic: 'Drill Intensif Topik Lemah & Lintas Bidang', tasks: [
+        { id: 'm10-1', text: 'Fokus latihan ulang di bidang yang paling asing (mis. PBJ, TI, atau asersi keuangan)' },
+        { id: 'm10-2', text: 'Hafalkan seluruh kartu Flashcard hingga ≥90% berstatus “Sudah Hafal”' },
+        { id: 'm10-3', text: 'Tinjau ulang tabel jebakan Regulasi Lama vs Terbaru' }
+      ]},
+      { week: 11, month: 3, topic: 'Pemantapan Kecepatan & Akurasi CAT', tasks: [
+        { id: 'm11-1', text: 'Gunakan fitur “Latih Ulang Soal Salah” hingga error log bersih' },
+        { id: 'm11-2', text: 'Kerjakan ulang Try Out Penuh 50 soal — target skor ≥85%' },
+        { id: 'm11-3', text: 'Latih manajemen waktu (~50 detik/soal; lewati dulu soal studi kasus panjang)' }
+      ]},
+      { week: 12, month: 3, topic: 'Final Review & Update Kisi-Kisi 2026', tasks: [
+        { id: 'm12-1', text: 'Cek pengumuman resmi Materi Pokok SKB CAT TA 2026 dari KemenPANRB/BKN' },
+        { id: 'm12-2', text: 'Skimming cepat seluruh Cheatsheet 10 Topik (fokus poin “Jebakan Soal”)' },
+        { id: 'm12-3', text: 'Sapu bersih Flashcard terakhir & jaga stamina menjelang hari ujian' }
+      ]}
+    ];
+
+    // =========================================================================
+    // DATA: 36 FLASHCARDS
+    // =========================================================================
+    const FLASHCARDS = [
+      { id: 'f1', topic: 'KU #1', front: 'Apa 4 komponen dalam Kerangka Praktik Profesional Pengawasan Intern Pemerintah (KP3IP)?', back: '1. Definisi Pengawasan Intern\n2. Prinsip Dasar\n3. Standar (SAIPI)\n4. Kode Etik', ref: 'SAIPI 2021 / KP3IP', tip: 'Keempatnya wajib dinyatakan dalam Piagam Pengawasan Intern.' },
+      { id: 'f2', topic: 'KU #1', front: 'Sebutkan kode Standar Atribut dalam SAIPI 2021 (seri 1000)!', back: '1000: Tujuan, Kewenangan, & Tanggung Jawab\n1100: Independensi & Objektivitas\n1200: Kecakapan & Kecermatan Profesional\n1300: Program Penjaminan & Peningkatan Kualitas (QAIP)', ref: 'SAIPI 2021', tip: 'Atribut = “siapa” (organisasi & auditornya).' },
+      { id: 'f3', topic: 'KU #1', front: 'Seberapa sering penilaian kualitas eksternal (external assessment / telaah sejawat) wajib dilakukan?', back: 'Sekurang-kurangnya 1 kali dalam 5 tahun oleh penilai independen yang berkualifikasi dari luar organisasi.', ref: 'SAIPI 1312', tip: 'Ini syarat agar laporan boleh memuat pernyataan kesesuaian dengan SAIPI.' },
+      { id: 'f4', topic: 'KU #1', front: 'Sebutkan kode Standar Kinerja dalam SAIPI 2021 (seri 2000)!', back: '2000: Pengelolaan Pengawasan Intern\n2100: Sifat Dasar (GRC)\n2200: Perencanaan Penugasan\n2300: Pelaksanaan Penugasan\n2400: Komunikasi Hasil\n2500: Pemantauan Tindak Lanjut\n2600: Komunikasi Penerimaan Risiko', ref: 'SAIPI 2021', tip: 'Kinerja = “apa & bagaimana” siklus pekerjaan audit.' },
+      { id: 'f5', topic: 'KU #1', front: 'Apa beda SAIPI, SPKN, dan SA (IAPI)?', back: '• SAIPI (AAIPI): Audit intern pemerintah (BPKP & Inspektorat).\n• SPKN (BPK RI): Pemeriksaan ekstern keuangan negara.\n• SA (IAPI): Audit laporan keuangan oleh Akuntan Publik/ekstern swasta.', ref: 'Standar Profesi', tip: 'Jebakan klasik: APIP tidak memakai SPKN sebagai standar utama.' },
+      { id: 'f6', topic: 'KU #1', front: 'Berapa jumlah Domain, Prinsip, dan Standar dalam Global Internal Audit Standards (GIAS) 2024?', back: '5 Domain, 15 Prinsip, dan 52 Standar.\nTerbit: 9 Januari 2024; berlaku efektif global: 9 Januari 2025.', ref: 'GIAS 2024 (IIA)', tip: 'Menjadi rujukan pembaruan Perban BPKP 6/2025 & revisi SAIPI.' },
+      { id: 'f7', topic: 'KU #2', front: 'Sebutkan 6 Prinsip dalam Kode Etik Auditor Intern Pemerintah Indonesia (KE-AIPI)!', back: '1. Integritas\n2. Objektivitas\n3. Kerahasiaan\n4. Kompetensi\n5. Akuntabel*\n6. Perilaku Profesional*\n(*2 prinsip tambahan khas sektor publik)', ref: 'KEP-005/AAIPI/DPN/2014', tip: 'Jembatan ingat: I-O-K-K-A-P.' },
+      { id: 'f8', topic: 'KU #2', front: 'Apa beda prinsip Integritas dan Objektivitas dalam KE-AIPI?', back: '• Integritas: jujur, tekun, taat hukum, menolak gratifikasi agar pertimbangan dapat dipercaya.\n• Objektivitas: netral, tidak bias, bebas konflik kepentingan, mengungkapkan seluruh fakta material.', ref: 'KE-AIPI / PP-AIPI 2018', tip: 'Konflik kepentingan = pelanggaran Objektivitas.' },
+      { id: 'f9', topic: 'KU #2', front: 'Bagaimana prosedur dan sanksi pelanggaran kode etik APIP?', back: 'Diperiksa oleh Komite/Majelis Kode Etik sementara (min. 5 orang).\nTingkat: ringan, sedang, berat.\nSanksi dijatuhkan Pimpinan APIP (teguran tertulis, diberhentikan dari tim, tidak diberi penugasan dalam waktu tertentu).', ref: 'KE-AIPI', tip: 'Auditor selalu diberi hak membela diri sebelum putusan.' },
+      { id: 'f10', topic: 'KU #2', front: 'Bolehkah auditor mengungkapkan rahasia auditan kepada pihak luar?', back: 'Tidak boleh tanpa kewenangan yang sah, kecuali terdapat kewajiban hukum atau profesional untuk mengungkapkannya (mis. kepada APH/perintah pejabat berwenang).', ref: 'Prinsip Kerahasiaan', tip: 'Data penugasan tidak boleh dipakai untuk keuntungan pribadi.' },
+      { id: 'f11', topic: 'KK #1', front: 'Sebutkan 3 peran APIP yang efektif menurut Pasal 11 PP 60/2008!', back: '1. Keyakinan memadai atas ketaatan & 3E (kehematan, efisiensi, efektivitas).\n2. Peringatan dini & meningkatkan efektivitas manajemen risiko.\n3. Memelihara & meningkatkan kualitas tata kelola.', ref: 'PP 60/2008 Ps. 11', tip: 'Hafalkan kata kunci: Assurance 3E, Early Warning/MR, Tata Kelola.' },
+      { id: 'f12', topic: 'KK #1', front: 'Apa 5 jenis kegiatan Pengawasan Intern menurut PP 60/2008?', back: '1. Audit\n2. Reviu\n3. Evaluasi\n4. Pemantauan\n5. Kegiatan pengawasan lainnya (sosialisasi, asistensi, bimtek, konsultansi).', ref: 'PP 60/2008 Ps. 1 & 48', tip: 'Kata kunci jembatan: A-R-E-P-L.' },
+      { id: 'f13', topic: 'KK #1', front: 'Apa perbedaan utama jasa Assurance vs Consulting?', back: '• Assurance: 3 pihak (auditan, APIP, pengguna); tujuan penilaian objektif & simpulan independen.\n• Consulting: 2 pihak (APIP & manajemen); sifat/lingkup disepakati; memberi saran tanpa mengambil alih tanggung jawab manajemen.', ref: 'SAIPI 2021', tip: 'APIP tidak boleh ikut memutuskan kebijakan operasional.' },
+      { id: 'f14', topic: 'KK #1', front: 'Apa nama elemen dengan bobot TERBESAR (40%) pada Model Kapabilitas APIP Perban BPKP 6/2025?', back: 'Kualitas Peran dan Layanan (mencakup kegiatan asurans dan konsultansi).\n\nBobot lengkap: 40% Layanan, 20% Profesionalisme Penugasan, 20% Manajemen Pengawasan, 10% Kinerja & SD, 10% Budaya & Hubungan.', ref: 'Perban BPKP 6/2025', tip: '80% nilai kini berasal dari mutu layanan & pelaksanaan kerja!' },
+      { id: 'f15', topic: 'KK #2', front: 'Jelaskan perbedaan Audit Universe, Audit Plan (PKPT), dan Audit Program (PKA)!', back: '• Audit Universe: seluruh objek/area yang berpotensi diaudit.\n• Audit Plan (PKPT): rencana tahunan prioritas hasil risk scoring & ketersediaan sumber daya.\n• Audit Program (PKA): langkah/prosedur teknis rinci untuk satu penugasan tertentu.', ref: 'SAIPI 2010 & 2200', tip: 'Makro (peta) → Tahunan (prioritas) → Mikro (langkah kerja).' },
+      { id: 'f16', topic: 'KK #2', front: 'Apa peran Auditor Ahli Pertama dalam struktur Tim Kerja Pengawasan BPKP?', back: 'Umumnya berperan sebagai Anggota Tim (III/a–III/b): melaksanakan prosedur dalam PKA, mengumpulkan & menguji bukti, menyusun KKA, mengidentifikasi temuan, & menyusun draf bagian LHP.', ref: 'JFA / Perban BPKP', tip: 'Ketua Tim = Muda; Dalnis = Madya; Dalmut = Madya/Utama.' },
+      { id: 'f17', topic: 'KK #2', front: 'Faktor apa saja yang dipakai saat menyusun prioritas Audit Plan berbasis risiko?', back: 'Skor risiko (kemungkinan × dampak), materialitas anggaran, isu strategis/mandat pimpinan, hasil pengawasan sebelumnya, kompleksitas proses bisnis, & ketersediaan SDM/waktu.', ref: 'Pedoman RBIA AAIPI', tip: 'Risiko tertinggi + materialitas besar selalu diprioritaskan.' },
+      { id: 'f18', topic: 'KK #3', front: 'Sebutkan 5 unsur SPIP dan 4 tujuannya (PP 60/2008)!', back: '5 Unsur: Lingkungan Pengendalian, Penilaian Risiko, Kegiatan Pengendalian, Informasi & Komunikasi, Pemantauan.\n4 Tujuan: Efektif & efisien, laporan keuangan andal, pengamanan aset, ketaatan peraturan.', ref: 'PP 60/2008', tip: 'Mengadopsi kerangka COSO Internal Control.' },
+      { id: 'f19', topic: 'KK #3', front: 'Apa 4 hal yang diintegrasikan dalam SPIP Terintegrasi (Perban BPKP 5/2021)?', back: '1. SPIP\n2. Manajemen Risiko Indeks (MRI)\n3. Indeks Efektivitas Pengendalian Korupsi (IEPK)\n4. Kapabilitas APIP\n\nDinilai lewat 3 komponen: Penetapan Tujuan, Struktur & Proses, Pencapaian Tujuan.', ref: 'Perban BPKP 5/2021', tip: 'Skala maturitas 0–5.' },
+      { id: 'f20', topic: 'KK #3', front: 'Jelaskan pembagian peran dalam Model Tiga Lini (Three Lines Model)!', back: '• Lini 1: Unit operasional/manajemen pemilik risiko (menjalankan kontrol harian).\n• Lini 2: Fungsi kepatuhan & manajemen risiko (dukungan desain & pemantauan risiko).\n• Lini 3: APIP/Audit Intern (assurance & konsultansi independen).', ref: 'IIA 2020', tip: 'Pemilik risiko tetap di Lini 1, bukan APIP!' },
+      { id: 'f21', topic: 'KK #3', front: 'Apa 4 strategi respons/perlakuan risiko (Risk Treatment)?', back: '1. Avoid (Menghindari aktivitas berisiko)\n2. Reduce / Mitigate (Menurunkan kemungkinan atau dampak)\n3. Share / Transfer (Membagi/mengasuransikan)\n4. Accept (Menerima jika dalam batas risk appetite)', ref: 'ISO 31000 / COSO', tip: 'Beda inheren (sebelum kontrol) vs residual (sesudah kontrol).' },
+      { id: 'f22', topic: 'KK #4', front: 'Sebutkan perkembangan elemen penyebab fraud: Triangle → Diamond → Pentagon!', back: '• Triangle: Tekanan (Pressure), Kesempatan (Opportunity), Rasionalisasi.\n• Diamond: + Kapabilitas (Capability/posisi).\n• Pentagon: + Arogansi (Arrogance/ego).', ref: 'Teori Fraud', tip: 'Kontrol intern paling ampuh memutus elemen Opportunity.' },
+      { id: 'f23', topic: 'KK #4', front: 'Apa 3 cabang besar ACFE Fraud Tree?', back: '1. Corruption (suap, konflik kepentingan, gratifikasi ilegal, pemerasan)\n2. Asset Misappropriation (pencurian kas, skimming, klaim fiktif)\n3. Financial Statement Fraud (manipulasi laporan keuangan)', ref: 'ACFE', tip: 'Di sektor publik, mark-up & suap tender masuk cabang Corruption.' },
+      { id: 'f24', topic: 'KK #4', front: 'Apa perbedaan mendasar Error dan Fraud?', back: 'Error terjadi karena ketidaksengajaan (kelalaian, salah hitung). Fraud dilakukan dengan sengaja untuk memperoleh keuntungan tidak sah atau menyesatkan pihak lain.', ref: 'Audit Investigatif', tip: 'Faktor penentunya adalah unsur kesengajaan (intent).' },
+      { id: 'f25', topic: 'KK #5', front: 'Apa tujuan utama Pemisahan Tugas (Segregation of Duties / SoD)?', back: 'Mencegah satu orang menguasai seluruh siklus transaksi berisiko (Otorisasi, Pencatatan, Penyimpanan Aset/Eksekusi) sehingga error atau fraud lebih mudah dicegah & terdeteksi.', ref: 'PP 60/2008 / COSO', tip: 'Contoh PBJ: PPK tidak merangkap Bendahara & Pejabat Penerima.' },
+      { id: 'f26', topic: 'KK #5', front: 'Apa perbedaan kelemahan desain kontrol vs kelemahan implementasi kontrol?', back: '• Desain: aturan/SOP/kontrolnya memang tidak ada atau tidak tepat menutup risiko.\n• Implementasi (operasi): SOP sudah memadai, tetapi di lapangan tidak dijalankan secara konsisten.', ref: 'Pengujian SPI', tip: 'Cek desain dulu lewat walkthrough sebelum uji efektivitas!' },
+      { id: 'f27', topic: 'KK #5', front: 'Sebutkan contoh red flag klasik pada proses bisnis PBJ pemerintah!', back: 'Spesifikasi teknis mengarah ke 1 merek, pemecahan paket menghindari tender, HPS tidak berbasis survei wajar, penawaran peserta hampir identik, atau serah terima saat fisik belum 100%.', ref: 'Proses Bisnis PBJ', tip: 'Sangat sering muncul sebagai soal studi kasus lintas bidang.' },
+      { id: 'f28', topic: 'KK #6', front: 'Bedakan 3E dalam Audit Kinerja: Ekonomis, Efisien, dan Efektif!', back: '• Ekonomis: perolehan input dengan biaya serendah mungkin sesuai mutu.\n• Efisien: rasio output terhadap input (menghasilkan lebih banyak dengan biaya sama).\n• Efektif: tingkat ketercapaian tujuan/outcome yang ditetapkan.', ref: 'Audit Kinerja', tip: 'Ingat alurnya: Input (Ekon) → Rasio Output/Input (Efis) → Outcome (Efek).' },
+      { id: 'f29', topic: 'KK #6', front: 'Apa perbedaan Vouching dan Tracing dalam pengujian bukti?', back: '• Vouching: dari Catatan/Laporan → mundur ke Dokumen Sumber (menguji Keterjadian/Keberadaan).\n• Tracing: dari Dokumen Sumber → maju ke Catatan/Laporan (menguji Kelengkapan).', ref: 'Metodologi Audit', tip: 'Tracing = maju (lengkap?), Vouching = mundur (nyata?).' },
+      { id: 'f30', topic: 'KK #6', front: 'Sebutkan 5 unsur temuan audit yang lengkap!', back: '1. Kondisi (fakta yang terjadi)\n2. Kriteria (aturan/standar seharusnya)\n3. Sebab (akar penyebab)\n4. Akibat (dampak kuantitatif/kualitatif)\n5. Rekomendasi (solusi terukur ke sebab)', ref: 'SAIPI / Praktik APIP', tip: 'Rekomendasi harus menghilangkan Sebab, bukan sekadar gejala.' },
+      { id: 'f31', topic: 'KK #6', front: 'Apa beda utama Reviu dan Audit?', back: 'Reviu memberi keyakinan terbatas (limited assurance) dengan prosedur utama permintaan keterangan, penelusuran angka, & analitis — tanpa pengujian substantif/fisik menyeluruh seperti audit.', ref: 'Panduan Reviu AAIPI', tip: 'Reviu lebih cepat dan ruang lingkup pengujiannya lebih sempit.' },
+      { id: 'f32', topic: 'KK #7', front: 'Apa beda Berkas Permanen (Permanent File) dan Berkas Kini (Current File)?', back: '• Permanen: dokumen relevan lintas tahun (regulasi dasar, struktur organisasi, SOP tetap, kontrak multi-tahun).\n• Kini: dokumen penugasan tahun berjalan (Surat Tugas, PKA, KKA pengujian, BA klarifikasi, draf LHP).', ref: 'Buku Audit & KKA', tip: 'Surat Tugas & KKA sampling tahun ini selalu di Berkas Kini.' },
+      { id: 'f33', topic: 'KK #7', front: 'Apa syarat bukti audit yang memenuhi standar: Cukup vs Kompeten?', back: '• Cukup (Sufficient): mengacu pada KUANTITAS/jumlah bukti.\n• Kompeten/Tepat (Appropriate): mengacu pada KUALITAS bukti (relevan & andal/valid).', ref: 'SAIPI 2310', tip: 'Bukti banyak tapi tidak relevan tetap tidak layak.' },
+      { id: 'f34', topic: 'KK #7', front: 'Urutkan tingkat keandalan bukti audit dari yang paling kuat ke paling lemah!', back: '1. Bukti fisik / observasi langsung auditor\n2. Konfirmasi / dokumen dari pihak eksternal independen\n3. Dokumen internal yang melalui kontrol kuat\n4. Keterangan lisan pihak auditan', ref: 'Metodologi & KKA', tip: 'Bukti eksternal tertulis lebih andal daripada dokumen internal.' },
+      { id: 'f35', topic: 'KK #8', front: 'Sebutkan 5 level Kapabilitas APIP terbaru menurut Peraturan BPKP 6/2025!', back: 'Level 1: Rintisan\nLevel 2: Terstruktur\nLevel 3: Memadai (berbasis risiko & wajib QA)\nLevel 4: Terintegrasi\nLevel 5: Optimal (fokus strategis & foresight)', ref: 'Perban BPKP 6/2025', tip: 'Mencabut Perban BPKP 8/2021 mulai 28 November 2025.' },
+      { id: 'f36', topic: 'KK #8', front: 'Apa itu CACM dan Agile Internal Audit?', back: '• CACM (Continuous Auditing & Monitoring): pengujian/pemantauan otomatis berkelanjutan berbasis TI & data analitik.\n• Agile Audit: pendekatan siklus pendek iteratif (sprint), adaptif pada risiko berubah cepat, & komunikasi lebih awal.', ref: 'Tren Pengawasan', tip: 'Keduanya mempercepat peringatan dini tanpa mengorbankan standar.' }
+    ];
+
+    // =========================================================================
+    // DATA: 50 HOTS CAT QUESTIONS (5 PER TOPIC, CROSS-DOMAIN)
+    // =========================================================================
+    const QUESTIONS = [
+      // KU #1 — Standar Audit (5)
+      { id: 1, topicId: 'ku1', domain: 'Umum / Profesi', q: 'Sebuah Inspektorat mencantumkan kalimat “penugasan dilaksanakan sesuai dengan Standar Audit Intern Pemerintah Indonesia” pada LHP, padahal belum pernah menjalankan program penjaminan dan peningkatan kualitas (QAIP). Menurut SAIPI 2021, sikap yang tepat adalah…', opts: ['Tetap sah karena audit dikerjakan oleh auditor bersertifikat', 'Tidak sah; pernyataan kesesuaian hanya boleh dicantumkan jika didukung hasil QAIP', 'Sah sepanjang disetujui oleh auditan pada exit meeting', 'Dapat diganti dengan pernyataan sesuai SPKN BPK', 'Sah jika Ketua Tim berpangkat minimal IV/a'], ans: 1, exp: 'Menurut SAIPI 2021 (Standar 1321), pernyataan bahwa pengawasan intern sesuai SAIPI hanya boleh digunakan jika didukung oleh hasil program penjaminan dan peningkatan kualitas (QAIP).', tip: 'Dalam manajemen mutu (ISO), klaim “sesuai standar” wajib punya bukti audit mutu internal/eksternal.' },
+      { id: 2, topicId: 'ku1', domain: 'Umum / Profesi', q: 'Penilaian kualitas eksternal (telaah sejawat ekstern) terhadap mutu pengawasan intern suatu APIP berdasarkan SAIPI 2021 wajib dilaksanakan sekurang-kurangnya…', opts: ['Setiap 6 bulan sekali', 'Setiap 1 tahun sekali', 'Setiap 3 tahun sekali', 'Setiap 5 tahun sekali', 'Hanya jika ada temuan BPK'], ans: 3, exp: 'SAIPI 1312 mewajibkan penilaian eksternal minimal sekali dalam lima tahun oleh penilai atau tim penilai independen dari luar organisasi yang berkualifikasi memadai.', tip: 'Angka hafalan wajib keluar: telaah sejawat ekstern = 1× / 5 tahun.' },
+      { id: 3, topicId: 'ku1', domain: 'Umum / Profesi', q: 'Manakah yang merupakan bagian dari kelompok Standar Atribut (seri 1000) dalam SAIPI 2021?', opts: ['Perencanaan Penugasan Pengawasan Intern', 'Komunikasi Hasil Penugasan', 'Independensi dan Objektivitas', 'Pemantauan Tindak Lanjut', 'Komunikasi Penerimaan Risiko'], ans: 2, exp: 'Standar Atribut terdiri dari 1000 (Tujuan, Kewenangan, Tanggung Jawab), 1100 (Independensi & Objektivitas), 1200 (Kecakapan & Kecermatan Profesional), dan 1300 (QAIP). Lainnya adalah Standar Kinerja (2000–2600).', tip: 'Atribut = kualitas aktor & organisasi; Kinerja = tahapan kerja.' },
+      { id: 4, topicId: 'ku1', domain: 'Umum / Profesi', q: 'Dokumen resmi yang mendefinisikan tujuan, kewenangan, dan tanggung jawab aktivitas pengawasan intern serta dikaji berkala oleh pimpinan APIP disebut…', opts: ['Program Kerja Audit (PKA)', 'Kertas Kerja Audit (KKA)', 'Piagam Pengawasan Intern (Internal Audit Charter)', 'Laporan Hasil Pengawasan (LHP)', 'Pakta Integritas'], ans: 2, exp: 'Piagam Pengawasan Intern diatur pada Standar 1000 SAIPI 2021 sebagai mandat formal yang memuat tujuan, kewenangan (termasuk akses data/personel), dan tanggung jawab APIP.', tip: 'Di manajemen korporat, ini mirip “Board Charter” atau mandat unit kerja.' },
+      { id: 5, topicId: 'ku1', domain: 'Umum / Profesi', q: 'Pimpinan instansi memutuskan menerima risiko tinggi atas kelemahan kontrol TI yang tidak diperbaiki, padahal APIP menilai risikonya melampaui batas toleransi. Standar SAIPI yang mengatur kewajiban pimpinan APIP mendiskusikan dan mengeskalasi hal ini adalah…', opts: ['Standar 1100', 'Standar 2100', 'Standar 2300', 'Standar 2500', 'Standar 2600'], ans: 4, exp: 'Standar 2600 mengatur “Komunikasi Penerimaan Risiko”, yakni kewajiban pimpinan APIP membahas penerimaan risiko yang melebihi toleransi dengan manajemen dan melaporkannya kepada pimpinan K/L/D bila belum terselesaikan.', tip: 'Ingat ujung seri 2000: 2500 tindak lanjut, 2600 penerimaan risiko.' },
+
+      // KU #2 — Kode Etik & Pedoman Perilaku (5)
+      { id: 6, topicId: 'ku2', domain: 'PBJ', q: 'Seorang Auditor Ahli Pertama ditugaskan mengaudit paket pengadaan alat kesehatan. Ia mengetahui direktur perusahaan penyedia adalah kakak kandungnya sendiri. Langkah paling tepat sesuai KE-AIPI adalah…', opts: ['Tetap mengaudit diam-diam asal bersikap jujur', 'Menerima tugas namun menyerahkan pemeriksaan dokumen harga kepada rekan tim tanpa melapor', 'Melaporkan potensi benturan kepentingan tersebut kepada pimpinan/ketua tim agar diganti dari penugasan', 'Meminta perusahaan kakaknya mengundurkan diri sebelum audit selesai', 'Mengaudit secara ketat agar tidak dicurigai rekan kerja'], ans: 2, exp: 'Hubungan keluarga dekat mengancam prinsip Objektivitas (dan tampilan independensi). Auditor wajib menghindari konflik kepentingan dan segera mengungkapkannya kepada pimpinan agar diambil tindakan penggantian.', tip: 'Di CAT CPNS, pilihan paling profesional selalu yang transparan melapor ke pimpinan sebelum penugasan berjalan.' },
+      { id: 7, topicId: 'ku2', domain: 'Umum / Profesi', q: 'KE-AIPI menambahkan dua prinsip etika khas sektor publik di atas empat prinsip etika IIA sebelumnya. Dua prinsip tambahan tersebut adalah…', opts: ['Transparan dan Responsif', 'Akuntabel dan Perilaku Profesional', 'Independen dan Berintegritas', 'Netral dan Efisien', 'Cermat dan Kritis'], ans: 1, exp: '6 Prinsip KE-AIPI adalah: Integritas, Objektivitas, Kerahasiaan, Kompetensi, serta tambahan sektor publik: Akuntabel dan Perilaku Profesional.', tip: 'Akronim mudah: I-O-K-K-A-P.' },
+      { id: 8, topicId: 'ku2', domain: 'TI / Data', q: 'Saat mengaudit database kependudukan untuk program bantuan, seorang auditor menemukan data pribadi warga yang menarik untuk bahan tesis S2-nya, lalu menyalinnya ke laptop pribadi tanpa izin. Prinsip kode etik yang paling jelas dilanggar adalah…', opts: ['Kompetensi', 'Kerahasiaan', 'Akuntabel', 'Efisiensi', 'Objektivitas'], ans: 1, exp: 'Prinsip Kerahasiaan mengharuskan auditor menghormati nilai dan kepemilikan informasi yang diterima serta tidak menggunakan atau mengungkapkannya tanpa kewenangan yang sah.', tip: 'Keamanan data audit sama pentingnya dengan keamanan data nasabah.' },
+      { id: 9, topicId: 'ku2', domain: 'Umum / Profesi', q: 'Dalam mekanisme penegakan KE-AIPI, pihak yang berwenang menjatuhkan sanksi disiplin/etik kepada auditor yang terbukti melanggar kode etik adalah…', opts: ['Auditan yang dirugikan', 'Ketua Tim Audit', 'Pimpinan APIP atas rekomendasi Komite/Majelis Kode Etik', 'Majelis Hakim Pengadilan Tata Usaha Negara', 'Inspektur Jenderal BPK'], ans: 2, exp: 'Dugaan pelanggaran diperiksa oleh Komite/Majelis Kode Etik (min. 5 orang sementara) yang memberi rekomendasi, lalu sanksi dijatuhkan oleh Pimpinan APIP.', tip: 'Pemisahan fungsi: Majelis memeriksa & merekomendasikan, Pimpinan APIP mengeksekusi sanksi.' },
+      { id: 10, topicId: 'ku2', domain: 'PBJ / Gratifikasi', q: 'Saat exit meeting audit di daerah, auditan menyerahkan bingkisan bernilai mahal sebagai “ucapan terima kasih” dan tidak bisa ditolak seketika karena ditinggalkan di ruang hotel. Tindakan terbaik sesuai etika APIP & ketentuan gratifikasi adalah…', opts: ['Menyimpannya untuk dibagikan ke seluruh tim audit', 'Menjualnya lalu menyumbangkan uangnya ke panti asuhan', 'Melaporkan penerimaan gratifikasi tersebut sesuai prosedur kepada UPG/KPK dalam batas waktu ketentuan', 'Mengembalikannya melalui supir auditan tanpa bukti', 'Mencatatnya di KKA saja sebagai temuan'], ans: 2, exp: 'KE-AIPI mewajibkan auditor menolak gratifikasi terkait jabatan, dan bila berada pada kondisi tidak dapat ditolak/dihindari wajib melaporkannya kepada KPK (atau melalui Unit Pengendalian Gratifikasi/UPG).', tip: 'Jejak pelaporan resmi melindungi integritas auditor.' },
+
+      // KK #1 — Peran Internal Audit: Assurance & Consulting (5)
+      { id: 11, topicId: 'kk1', domain: 'Kebijakan / SPIP', q: 'Manakah yang BUKAN termasuk tiga peran APIP yang efektif menurut Pasal 11 PP Nomor 60 Tahun 2008?', opts: ['Memberikan keyakinan yang memadai atas ketaatan, kehematan, efisiensi, dan efektivitas', 'Memberikan peringatan dini dan meningkatkan efektivitas manajemen risiko', 'Memelihara dan meningkatkan kualitas tata kelola penyelenggaraan tugas dan fungsi', 'Menetapkan target anggaran dan mengambil alih keputusan operasional instansi', 'Menjadi mitra pimpinan yang menjaga akuntabilitas pencapaian tujuan instansi'], ans: 3, exp: 'Pasal 11 PP 60/2008 mencakup assurance 3E & ketaatan, peringatan dini/manajemen risiko, serta tata kelola. Menetapkan anggaran/keputusan operasional adalah tanggung jawab manajemen.', tip: 'Eliminasi cepat: setiap opsi yang menyuruh auditor “mengambil alih keputusan manajemen” pasti salah.' },
+      { id: 12, topicId: 'kk1', domain: 'Bansos / Program', q: 'Pimpinan dinas meminta tim APIP membantu menyusun panduan identifikasi risiko sebelum penyaluran bantuan pangan dimulai. Aktivitas ini paling tepat diklasifikasikan sebagai…', opts: ['Jasa Asurans — Audit Kinerja', 'Jasa Asurans — Audit Investigatif', 'Jasa Konsultansi (Consulting)', 'Pemeriksaan Ekstern', 'Penegakan Hukum'], ans: 2, exp: 'Pendampingan/bimbingan penyusunan risk register bersifat pemberian saran untuk membantu manajemen tanpa mengambil alih keputusan manajemen, sehingga termasuk jasa Konsultansi (2 pihak).', tip: 'Asurans = menilai yang ada & memberi simpulan; Konsultansi = membantu memperbaiki/membangun.' },
+      { id: 13, topicId: 'kk1', domain: 'Keuangan / Reviu', q: 'Jumlah pihak yang terlibat secara konseptual dalam penugasan Jasa Asurans berbeda dengan Jasa Konsultansi, yaitu…', opts: ['Asurans 2 pihak; Konsultansi 3 pihak', 'Asurans 3 pihak (auditan, APIP, pengguna); Konsultansi 2 pihak (APIP & manajemen)', 'Keduanya selalu 2 pihak', 'Asurans 4 pihak; Konsultansi 1 pihak', 'Asurans 1 pihak; Konsultansi 3 pihak'], ans: 1, exp: 'Dalam asurans ada tiga pihak: pemilik proses/auditan, APIP sebagai pemberi keyakinan, dan pengguna hasil asurans (pimpinan/stakeholder). Dalam konsultansi umumnya dua pihak: APIP dan manajemen/klien yang meminta saran.', tip: 'Ini soal konseptual langganan SKB Auditor.' },
+      { id: 14, topicId: 'kk1', domain: 'Tata Kelola APIP', q: 'Pada Model Kapabilitas APIP terbaru (Peraturan BPKP Nomor 6 Tahun 2025), elemen yang memiliki bobot penilaian paling besar yaitu 40% adalah…', opts: ['Budaya dan Hubungan Organisasi', 'Pengelolaan Kinerja dan Sumber Daya Pengawasan', 'Manajemen Pengawasan', 'Kualitas Peran dan Layanan', 'Profesionalisme Penugasan'], ans: 3, exp: 'Perban BPKP 6/2025 memberi bobot: Kualitas Peran & Layanan 40% (asurans & konsultansi), Profesionalisme Penugasan 20%, Manajemen Pengawasan 20%, Pengelolaan Kinerja & SD 10%, Budaya & Hubungan 10%.', tip: 'Pergeseran besar dari aturan lama: fokus pada hasil & mutu layanan!' },
+      { id: 15, topicId: 'kk1', domain: 'PBJ', q: 'Pada sebuah probity advice pengadaan gedung, pejabat pembuat komitmen meminta auditor menandatangani surat persetujuan pemenang tender agar lebih aman. Sikap auditor yang tepat adalah…', opts: ['Menandatangani sebagai bentuk kolaborasi trusted advisor', 'Menandatangani dengan catatan kaki “tidak bertanggung jawab”', 'Menolak menandatangani karena keputusan pemenang tender adalah wewenang manajemen/Pokja', 'Meminta auditan menandatangani atas nama BPKP', 'Mengambil alih pelaksanaan evaluasi penawaran harga'], ans: 2, exp: 'Baik pada jasa asurans maupun konsultansi, auditor dilarang mengambil alih tanggung jawab manajemen (manajemen risk/keputusan operasional).', tip: 'Menjadi mitra strategis tidak berarti menjadi pengambil keputusan operasional.' },
+
+      // KK #2 — Audit Plan, Audit Universe, & Audit Program (5)
+      { id: 16, topicId: 'kk2', domain: 'Perencanaan', q: 'Urutan hierarki perencanaan pengawasan berbasis risiko yang paling tepat adalah…', opts: ['Audit Program → Audit Plan → Audit Universe', 'Audit Plan → Audit Universe → Audit Program', 'Audit Universe → Pemeringkatan Risiko → Audit Plan (PKPT) → Audit Program (PKA)', 'KKA → Audit Program → Audit Universe', 'LHP → Audit Plan → Audit Universe'], ans: 2, exp: 'Langkah logis dimulai dari pemetaan seluruh objek (Audit Universe), penilaian risiko untuk memilih prioritas tahunan (Audit Plan/PKPT), lalu penjabaran langkah kerja teknis per penugasan (Audit Program/PKA).', tip: 'Sama seperti strategi manajemen: Peta Besar → Rencana Tahunan → Rencana Kerja Operasional.' },
+      { id: 17, topicId: 'kk2', domain: 'Perencanaan', q: 'Di lingkungan K/L atau Pemda, daftar komprehensif seluruh unit kerja, program prioritas, proyek konstruksi, hingga aplikasi TI yang berpotensi diaudit disebut…', opts: ['Audit Finding', 'Audit Universe', 'Sampling Frame', 'Permanent File', 'Risk Appetite'], ans: 1, exp: 'Audit Universe memuat seluruh entitas/proses bisnis/sistem yang mungkin menjadi objek pengawasan APIP.', tip: 'Bayangkan “populasi besar” seluruh objek kerja organisasi.' },
+      { id: 18, topicId: 'kk2', domain: 'PBJ / Operasional', q: 'Manakah komponen yang paling tepat berada di dalam Audit Program / Program Kerja Audit (PKA)?', opts: ['Visi dan misi presiden 5 tahunan', 'Riwayat kenaikan pangkat seluruh auditor', 'Tujuan audit, kriteria, langkah/prosedur pengujian, sampel, dan pelaksana', 'Surat keputusan pensiun pejabat auditan', 'Total nilai aset seluruh kementerian se-Indonesia'], ans: 2, exp: 'PKA adalah panduan eksekusi lapangan yang merinci sasaran, ruang lingkup, kriteria, teknik/prosedur pengujian bukti, alokasi hari/orang, dan penanggung jawab tiap langkah.', tip: 'PKA adalah “resep langkah” bagi Auditor Ahli Pertama (Anggota Tim).' },
+      { id: 19, topicId: 'kk2', domain: 'Manajemen Risiko', q: 'Jika anggaran SDM auditor terbatas sehingga hanya 30% dari Audit Universe yang dapat diaudit tahun ini, pendekatan terbaik menyusun Audit Plan (PKPT) adalah…', opts: ['Memilih secara acak menggunakan undian', 'Selalu mengaudit unit dengan jumlah pegawai paling sedikit', 'Memprioritaskan objek dengan skor risiko tinggi, materialitas anggaran besar, & isu strategis pimpinan', 'Hanya mengaudit unit yang dekat dengan kantor agar hemat biaya transport', 'Tidak perlu membuat PKPT dan menunggu pengaduan saja'], ans: 2, exp: 'Audit Plan berbasis risiko (risk-based audit planning) memaksimalkan dampak keterbatasan sumber daya pada area berisiko dan bernilai strategis paling tinggi.', tip: 'Prinsip Pareto Manajemen: fokus 20% area yang menyumbang 80% risiko.' },
+      { id: 20, topicId: 'kk2', domain: 'Tim Pengawasan', q: 'Dalam struktur Tim Kerja Pengawasan BPKP, penugasan untuk menjalankan langkah prosedur pada PKA dan mendokumentasikan bukti ke dalam KKA umumnya dilaksanakan oleh…', opts: ['Auditor Ahli Pertama (Anggota Tim)', 'Kepala BPKP secara langsung', 'Sekretaris Jenderal kementerian auditan', 'Inspektur Jenderal BPK', 'Pejabat Pembuat Komitmen'], ans: 0, exp: 'Auditor Ahli Pertama (gol. III/a–III/b) umumnya berperan sebagai Anggota Tim yang mengeksekusi prosedur PKA, mengumpulkan/menguji bukti, dan menyusun KKA di bawah arahan Ketua Tim (Muda) dan Pengendali Teknis (Madya).', tip: 'Kenali posisi Anda sendiri sebagai Anggota Tim!' },
+
+      // KK #3 — Governance, Risk, and Control (5)
+      { id: 21, topicId: 'kk3', domain: 'GRC / SPIP', q: 'Lima unsur Sistem Pengendalian Intern Pemerintah (SPIP) menurut PP Nomor 60 Tahun 2008 terdiri dari…', opts: ['Perencanaan, Pengorganisasian, Pelaksanaan, Pelaporan, Evaluasi', 'Lingkungan Pengendalian, Penilaian Risiko, Kegiatan Pengendalian, Informasi & Komunikasi, Pemantauan', 'Integritas, Objektivitas, Kerahasiaan, Kompetensi, Akuntabilitas', 'Input, Proses, Output, Outcome, Impact', 'Ekonomis, Efisien, Efektif, Transparan, Akuntabel'], ans: 1, exp: 'PP 60/2008 mengadopsi 5 unsur COSO ICIF: Lingkungan Pengendalian, Penilaian Risiko, Kegiatan Pengendalian, Informasi & Komunikasi, dan Pemantauan Pengendalian Intern.', tip: 'Awas jebakan opsi A (fungsi manajemen) dan opsi C (kode etik).' },
+      { id: 22, topicId: 'kk3', domain: 'GRC / Risiko', q: 'Sebuah instansi telah memasang firewall berlapis dan autentikasi dua faktor (2FA) untuk menekan ancaman peretasan. Risiko kebocoran data yang MASIH tersisa setelah kontrol tersebut berjalan disebut…', opts: ['Risiko Inheren', 'Risiko Residual', 'Risiko Strategis', 'Risiko Reputasi', 'Selera Risiko'], ans: 1, exp: 'Risiko inheren adalah tingkat risiko sebelum adanya pengendalian; risiko residual adalah sisa risiko setelah mempertimbangkan pengendalian yang ada.', tip: 'Inheren = awal (mentah); Residual = sisa (setelah dikontrol).' },
+      { id: 23, topicId: 'kk3', domain: 'GRC / 3 Lines', q: 'Dalam Model Tiga Lini (Three Lines Model — IIA), fungsi yang bertanggung jawab utama sebagai pemilik risiko sekaligus menjalankan pengendalian operasional harian adalah…', opts: ['Lini Pertama (unit operasional)', 'Lini Kedua (fungsi manajemen risiko & kepatuhan)', 'Lini Ketiga (APIP / Audit Intern)', 'Audit Ekstern (BPK RI)', 'Komite Kode Etik'], ans: 0, exp: 'Lini Pertama adalah manajemen dan unit operasional yang mengelola risiko sehari-hari dalam pencapaian tujuan organisasi. Lini Kedua memberi dukungan/pengawasan risiko, dan Lini Ketiga (APIP) memberi assurance & konsultansi independen.', tip: 'Ingat: kepemilikan risiko tidak pernah berpindah ke Lini 3.' },
+      { id: 24, topicId: 'kk3', domain: 'GRC / SPIP', q: 'Dalam Peraturan BPKP Nomor 5 Tahun 2021 tentang Penilaian Maturitas SPIP Terintegrasi, empat aspek yang dinilai secara terintegrasi adalah…', opts: ['SAKIP, LAKIP, RKPD, dan APBD', 'SPIP, MRI (Manajemen Risiko Indeks), IEPK (Pengendalian Korupsi), dan Kapabilitas APIP', 'Audit Keuangan, Audit Kinerja, Reviu, dan Investigasi', 'LHP, KKA, PKA, dan PKPT', 'Kondisi, Kriteria, Sebab, dan Akibat'], ans: 1, exp: 'Perban BPKP 5/2021 mengintegrasikan SPIP, MRI, IEPK, dan Kapabilitas APIP melalui 3 komponen: Penetapan Tujuan, Struktur & Proses, serta Pencapaian Tujuan.', tip: 'Kuartet wajib hafal: SPIP + MRI + IEPK + Kapabilitas APIP.' },
+      { id: 25, topicId: 'kk3', domain: 'GRC / Risiko', q: 'Membeli asuransi untuk melindungi aset gedung pemerintah dari risiko kebakaran merupakan contoh perlakuan risiko (risk treatment)…', opts: ['Avoid (menghindari)', 'Reduce (mengurangi kemungkinan)', 'Share / Transfer (membagi/mengalihkan)', 'Accept (menerima)', 'Ignore (mengabaikan)'], ans: 2, exp: 'Asuransi mengalihkan atau membagi sebagian dampak finansial risiko kepada pihak ketiga (perusahaan asuransi).', tip: 'Kontrol fisik (APAR) = Reduce; Asuransi = Share/Transfer; Tidak membangun di zona rawan = Avoid.' },
+
+      // KK #4 — Risiko Fraud (5)
+      { id: 26, topicId: 'kk4', domain: 'Fraud / PBJ', q: 'Panitia pengadaan sengaja menyusun spesifikasi teknis yang hanya bisa dipenuhi satu merek rekanan tertentu karena telah dijanjikan fee. Dalam ACFE Fraud Tree, perbuatan tersebut termasuk cabang…', opts: ['Financial Statement Fraud', 'Asset Misappropriation', 'Corruption (Korupsi)', 'Human Error', 'Unintentional Misstatement'], ans: 2, exp: 'Suap, konflik kepentingan, gratifikasi ilegal, dan persekongkolan pengadaan dengan fee termasuk cabang Corruption pada ACFE Fraud Tree.', tip: '3 cabang ACFE: Corruption, Asset Misappropriation, Financial Statement Fraud.' },
+      { id: 27, topicId: 'kk4', domain: 'Fraud / Teori', q: 'Elemen yang ditambahkan pada Fraud Diamond dibanding Fraud Triangle untuk menjelaskan mengapa tidak semua orang yang tertekan dan punya celah melakukan fraud adalah…', opts: ['Arogansi (Arrogance)', 'Kapabilitas (Capability)', 'Insentif (Incentive)', 'Rasionalisasi (Rationalization)', 'Kepatuhan (Compliance)'], ans: 1, exp: 'Fraud Triangle = Pressure, Opportunity, Rationalization. Fraud Diamond menambahkan Capability (kemampuan/posisi strategis untuk mengeksekusi & menyembunyikan fraud). Fraud Pentagon menambahkan Arrogance.', tip: 'Urutan: Triangle (3) → Diamond (+Capability) → Pentagon (+Arrogance).' },
+      { id: 28, topicId: 'kk4', domain: 'Fraud / Aset', q: 'Seorang bendahara pengeluaran secara rutin memalsukan kuitansi perjalanan dinas fiktif lalu mencairkan dananya ke rekening pribadi. Dalam ACFE Fraud Tree, tindakan ini paling tepat dikategorikan sebagai…', opts: ['Asset Misappropriation (penyalahgunaan aset)', 'Financial Statement Fraud', 'Policy Error', 'Ekonomi rendah', 'Risiko pasar'], ans: 0, exp: 'Skema reimbursement/expense fiktif untuk mengambil kas organisasi merupakan bentuk klasik Asset Misappropriation (cash disbursement scheme).', tip: 'Uang/aset instansi diambil langsung secara tidak sah = Asset Misappropriation.' },
+      { id: 29, topicId: 'kk4', domain: 'Fraud / Kontrol', q: 'Dari tiga elemen Fraud Triangle, elemen mana yang PALING efektif ditekan secara langsung melalui desain pengendalian intern (SPIP) yang kuat?', opts: ['Tekanan finansial pribadi pegawai', 'Rasionalisasi moral individu', 'Kesempatan (Opportunity)', 'Latar belakang keluarga pegawai', 'Gaya hidup eksternal pegawai'], ans: 2, exp: 'Organisasi sulit mengendalikan langsung tekanan pribadi atau pikiran rasionalisasi seseorang, tetapi sangat bisa menutup Opportunity melalui pemisahan tugas, otorisasi, rekonsiliasi, & pemantauan.', tip: 'Kunci pencegahan fraud = tutup celah Opportunity!' },
+      { id: 30, topicId: 'kk4', domain: 'Fraud / Bansos', q: 'Saat menguji data penerima bansos, auditor menemukan 120 nomor rekening sama digunakan oleh nama penerima berbeda. Temuan awal tersebut paling tepat diperlakukan sebagai…', opts: ['Bukti pasti tindak pidana korupsi untuk langsung diumumkan ke media', 'Red flag (indikasi awal anomali) yang wajib ditelusuri dan diuji bukti lebih lanjut', 'Abaikan karena jumlahnya kecil', 'Error pengetikan yang tidak perlu diverifikasi', 'Risiko diterima (risk acceptance)'], ans: 1, exp: 'Anomali data seperti rekening duplikat adalah red flag (indikator risiko fraud), bukan vonis otomatis. Auditor harus melakukan verifikasi dokumen, konfirmasi, dan pengujian bukti secara objektif.', tip: 'Prinsip emas auditor: red flag ≠ vonis; selalu verifikasi bukti!' },
+
+      // KK #5 — Proses Bisnis dan Risiko (5)
+      { id: 31, topicId: 'kk5', domain: 'PBJ', q: 'Kelemahan pemisahan tugas (Segregation of Duties) paling kritis pada proses bisnis pengadaan barang/jasa terjadi apabila…', opts: ['Rencana pengadaan diumumkan melalui portal resmi', 'Satu pegawai yang sama merangkap penentu kebutuhan, penerima barang, sekaligus pencatat & pembayar tagihan', 'Penilaian penawaran dilakukan oleh kelompok kerja pemilihan', 'Pencairan dana melalui mekanisme transfer ke rekening penyedia', 'Pemeriksaan fisik dilakukan dengan melibatkan staf teknis'], ans: 1, exp: 'Merangkap fungsi otorisasi/penetapan, penyimpanan/penerimaan aset, dan pencatatan/pembayaran menghilangkan kontrol silang dan membuka celah besar barang fiktif atau pembayaran ganda.', tip: 'Segregation of Duties selalu memisahkan: Otorisasi, Pencatatan, dan Penyimpanan/Eksekusi.' },
+      { id: 32, topicId: 'kk5', domain: 'Aset / BMD', q: 'Dinas memiliki SOP inventarisasi kendaraan dinas tiap 6 bulan (sudah sangat baik), namun selama 3 tahun terakhir pengurus barang tidak pernah menjalankannya dan tidak ada teguran dari pimpinan. Masalah ini tergolong…', opts: ['Kelemahan desain kontrol', 'Kelemahan implementasi / efektivitas operasi kontrol', 'Kepatuhan penuh terhadap SOP', 'Risiko eksternal murni', 'Efisiensi anggaran'], ans: 1, exp: 'SOP sudah tersedia dan memadai (desain baik), tetapi tidak dilaksanakan di lapangan sehingga merupakan kelemahan implementasi/operasional dan pemantauan.', tip: 'SOP tidak ada = lemah desain; SOP ada tapi mangkrak = lemah implementasi.' },
+      { id: 33, topicId: 'kk5', domain: 'Keuangan / Belanja', q: 'Dalam proses bisnis belanja pemerintah, kontrol kunci untuk memastikan nilai yang ditransfer SP2D benar-benar sesuai barang/jasa yang diterima adalah…', opts: ['Menandatangani kuitansi kosong di awal tahun', 'Melakukan pencocokan tiga arah (three-way matching): kontrak/PO, BAST/bukti terima, & tagihan/faktur sebelum bayar', 'Membayar terlebih dahulu lalu memeriksa fisik tahun depan', 'Menghapus dokumentasi pengiriman barang agar hemat kertas', 'Menyerahkan proses verifikasi sepenuhnya kepada penyedia'], ans: 1, exp: 'Three-way matching antara PO/Kontrak, Berita Acara Serah Terima (BAST)/bukti terima, dan faktur merupakan kontrol kunci klasik pada siklus belanja/pembayaran.', tip: 'Konsep wajib Manajemen Operasi/Keuangan lintas bidang.' },
+      { id: 34, topicId: 'kk5', domain: 'TI / Sistem', q: 'Risiko utama pada proses bisnis manajemen akses sistem informasi keuangan daerah bila pegawai yang sudah pensiun/mutasi akunnya tidak segera dinonaktifkan adalah…', opts: ['Meningkatkan kecepatan internet kantor', 'Akses tidak sah (unauthorized access) dan potensi manipulasi transaksi/data', 'Mengurangi kebutuhan ruang server', 'Meningkatkan efektivitas layanan publik', 'Memudahkan proses audit jejak digital'], ans: 1, exp: 'Akun pegawai mutasi/pensiun yang tetap aktif membuka celah penyalahgunaan kredensial, perubahan data tanpa otorisasi, atau transaksi fiktif tanpa akuntabilitas jelas.', tip: 'Di audit TI, pencabutan hak akses (user offboarding) selalu jadi uji kontrol utama.' },
+      { id: 35, topicId: 'kk5', domain: 'Kinerja / Program', q: 'Pada peta proses bisnis program perbaikan gizi/stunting, indikator “persentase penurunan prevalensi stunting” berada pada level…', opts: ['Input', 'Aktivitas', 'Output', 'Outcome / Dampak', 'Dokumen Administratif'], ans: 3, exp: 'Dana & tenaga kesehatan = Input; distribusi makanan/edukasi = Aktivitas; jumlah balita menerima paket = Output; penurunan prevalensi stunting = Outcome.', tip: 'Input → Aktivitas → Output → Outcome.' },
+
+      // KK #6 — Penerapan Metodologi Pengawasan (5)
+      { id: 36, topicId: 'kk6', domain: 'Kinerja (3E)', q: 'Sebuah program pelatihan berhasil mencapai target 100% peserta lulus tepat sasaran dengan biaya per peserta lebih rendah 15% dibanding standar nasional, namun peserta yang lulus tidak mengalami peningkatan kinerja kerja sama sekali. Aspek 3E yang paling lemah adalah…', opts: ['Ekonomis', 'Efisien', 'Efektif', 'Ketaatan prosedur', 'Dokumentasi'], ans: 2, exp: 'Biaya input murah = Ekonomis; output banyak per biaya = Efisien; tetapi tujuan akhir (peningkatan kinerja) tidak tercapai = kurang Efektif.', tip: 'Efek/hasil akhir tidak tercapai = masalah Efektivitas.' },
+      { id: 37, topicId: 'kk6', domain: 'Keuangan', q: 'Auditor mengambil sampel 30 bukti kuitansi pembelian ATK dari map arsip, lalu menelusuri apakah seluruhnya sudah dicatat pada Buku Kas Umum (BKU). Teknik dan tujuan pengujian ini adalah…', opts: ['Vouching — menguji keberadaan/keterjadian', 'Tracing — menguji kelengkapan pencatatan', 'Observasi — menguji sikap pegawai', 'Konfirmasi — menguji saldo bank', 'Inspeksi fisik — menguji mutu gedung'], ans: 1, exp: 'Tracing bergerak maju dari dokumen sumber ke catatan akuntansi untuk menguji kelengkapan (completeness). Vouching bergerak mundur dari catatan ke dokumen sumber untuk menguji keberadaan/keterjadian (existence/occurrence).', tip: 'Ingat: Tracing = Sumber → Catatan (Lengkap?).' },
+      { id: 38, topicId: 'kk6', domain: 'Metodologi / Temuan', q: 'Dalam kalimat temuan: “Dinas belum pernah melakukan survei harga pasar sehingga harga perkiraan sendiri (HPS) ditetapkan 22% di atas harga wajar, mengakibatkan potensi pemborosan Rp1,2 miliar.” Frasa “belum pernah melakukan survei harga pasar” merupakan unsur…', opts: ['Kondisi', 'Kriteria', 'Sebab', 'Akibat', 'Rekomendasi'], ans: 2, exp: '“HPS 22% di atas harga wajar” = Kondisi; aturan penyusunan HPS = Kriteria; “belum pernah melakukan survei harga pasar” = Sebab; “potensi pemborosan Rp1,2 miliar” = Akibat.', tip: 'Rekomendasi yang tajam harus langsung mengatasi Sebab (mewajibkan survei & verifikasi HPS).' },
+      { id: 39, topicId: 'kk6', domain: 'Keuangan / Reviu', q: 'Perbedaan paling tepat antara penugasan Reviu Laporan Keuangan dan Audit Laporan Keuangan adalah…', opts: ['Reviu memberi opini WTP/WDP, sedangkan Audit tidak', 'Reviu memberi keyakinan terbatas melalui penelusuran, prosedur analitis, & permintaan keterangan tanpa pengujian substantif penuh seperti audit', 'Reviu wajib dilakukan oleh BPK, sedangkan Audit oleh BPKP', 'Reviu selalu membutuhkan waktu lebih lama daripada Audit', 'Reviu hanya memeriksa bukti fisik gedung'], ans: 1, exp: 'Reviu tidak dirancang untuk memberi opini dan memiliki tingkat keyakinan terbatas (limited assurance) karena prosedur utamanya permintaan keterangan, penelusuran angka, & prosedur analitis.', tip: 'OPINI hanya produk audit keuangan ekstern (BPK/KAP), bukan reviu APIP.' },
+      { id: 40, topicId: 'kk6', domain: 'Sampling', q: 'Apabila auditor ingin hasil pengujian sampel dapat diproyeksikan/digeneralisasi secara matematis dengan tingkat keyakinan terukur ke seluruh populasi, metode yang tepat adalah…', opts: ['Sampling acak sembarangan (haphazard)', 'Sampling statistik (probabilitas)', 'Sampling berdasarkan perasaan subjektif', 'Wawancara pimpinan saja', 'Observasi sesaat tanpa ukuran sampel'], ans: 1, exp: 'Sampling statistik memungkinkan pengukuran risiko sampling dan proyeksi hasil ke populasi secara objektif/kuantitatif.', tip: 'Non-statistik tetap sah di audit, namun tidak memberi ukuran statistik risiko sampling secara matematis.' },
+
+      // KK #7 — Buku Audit dan KKA (5)
+      { id: 41, topicId: 'kk7', domain: 'KKA / Dokumentasi', q: 'Dokumen berikut yang paling tepat disimpan di dalam Berkas Permanen (Permanent File), BUKAN Berkas Kini (Current File), adalah…', opts: ['Surat Tugas audit bulan November 2026', 'Kertas kerja uji petik kuitansi perjalanan dinas tahun 2026', 'Peraturan dasar pembentukan instansi, bagan struktur organisasi, & kontrak multi-tahun yang masih berlaku', 'Berita acara hasil klarifikasi temuan tahun berjalan', 'Draf awal LHP sebelum reviu Ketua Tim'], ans: 2, exp: 'Berkas Permanen menyimpan dokumen referensi jangka panjang/lintas tahun. Surat Tugas, PKA, KKA pengujian, BA klarifikasi, dan draf LHP tahun berjalan masuk ke Berkas Kini (Current File).', tip: 'Tanya diri sendiri: “Apakah ini masih relevan 3 tahun lagi?” Jika ya → Permanen.' },
+      { id: 42, topicId: 'kk7', domain: 'Bukti Audit', q: 'Pernyataan yang paling tepat mengenai syarat bukti audit “cukup” dan “kompeten/tepat” adalah…', opts: ['Cukup = kualitas bukti; Kompeten = jumlah lembar bukti', 'Cukup = kuantitas bukti yang memadai; Kompeten = kualitas bukti (relevan & andal)', 'Keduanya sama-sama hanya berarti jumlah fotokopi bukti', 'Bukti yang cukup selalu otomatis kompeten', 'Bukti lisan selalu lebih kompeten daripada bukti tertulis'], ans: 1, exp: 'Kecukupan (sufficiency) berkaitan dengan kuantitas bukti, sedangkan kompetensi/ketepatan (appropriateness) berkaitan dengan kualitas: relevansi dan keandalan (reliability).', tip: '100 lembar dokumen tidak relevan ≠ bukti kompeten.' },
+      { id: 43, topicId: 'kk7', domain: 'PBJ / Bukti', q: 'Untuk memverifikasi bahwa pekerjaan pembangunan jembatan benar-benar telah mencapai progres fisik 100%, manakah bukti yang paling tinggi tingkat keandalannya?', opts: ['Pernyataan lisan kepala proyek via telepon', 'Pesan singkat WhatsApp dari kontraktor', 'Pemeriksaan/pengukuran fisik langsung oleh auditor bersama tenaga ahli teknis & dokumentasi foto/BA', 'Memo internal dari bendahara yang tidak pernah ke lapangan', 'Perkiraan berdasarkan persentase uang yang sudah dicairkan'], ans: 2, exp: 'Bukti fisik/observasi langsung oleh auditor (didukung ahli teknis bila perlu) menempati puncak hierarki keandalan bukti audit.', tip: 'Uang cair 100% TIDAK menjamin fisik 100%.' },
+      { id: 44, topicId: 'kk7', domain: 'KKA / Kendali Mutu', q: 'Tujuan utama penggunaan indeks dan referensi silang (cross-referencing) pada Kertas Kerja Audit (KKA) adalah…', opts: ['Agar jumlah halaman KKA terlihat tebal', 'Memudahkan penelusuran antar angka/temuan, reviu berjenjang, dan pembuktian simpulan LHP', 'Menggantikan kebutuhan bukti dokumen asli', 'Menyembunyikan identitas pembuat KKA', 'Menghindari kewajiban penyusunan PKA'], ans: 1, exp: 'Indeks dan cross-referencing memungkinkan Ketua Tim, Dalnis, Dalmut, maupun penelaah ekstern menelusuri setiap angka dari LHP kembali ke KKA dan bukti pendukung dengan cepat.', tip: 'Anggap cross-referencing seperti hyperlink di dunia audit.' },
+      { id: 45, topicId: 'kk7', domain: 'Aset / Bukti', q: 'Untuk memverifikasi keabsahan saldo kas rekening instansi pada akhir tahun, bukti yang jauh lebih andal dibanding cetakan rekening koran dari staf keuangan internal adalah…', opts: ['Rekap Excel buatan bendahara', 'Konfirmasi tertulis langsung dari pihak bank ke alamat auditor', 'Pengakuan lisan pengguna anggaran', 'Estimasi dari realisasi tahun lalu', 'Foto tumpukan map dokumen'], ans: 1, exp: 'Konfirmasi langsung dari pihak eksternal independen (bank) tanpa perantara auditan meminimalkan risiko manipulasi dokumen.', tip: 'Eksternal langsung > internal auditan > lisan.' },
+
+      // KK #8 — Perubahan Metodologi Pengawasan (5)
+      { id: 46, topicId: 'kk8', domain: 'Transformasi Audit', q: 'Penerapan Continuous Auditing and Continuous Monitoring (CACM) pada pengawasan penyaluran bansos memberikan keunggulan utama berupa…', opts: ['Menghapus seluruh tanggung jawab pimpinan dinas', 'Deteksi anomali transaksi secara berkelanjutan/real-time pada populasi penuh, bukan menunggu akhir tahun', 'Menggantikan seluruh kebutuhan kode etik auditor', 'Hanya mengandalkan sampel 5 orang per tahun', 'Menghilangkan perlunya tindak lanjut rekomendasi'], ans: 1, exp: 'CACM memanfaatkan TI & data analitik untuk memantau dan menguji transaksi secara otomatis dan berkelanjutan atas populasi besar sehingga peringatan dini jauh lebih cepat.', tip: 'Berpindah dari “periksa setahun sekali pakai sampel kecil” ke “pantau berkelanjutan populasi penuh”.' },
+      { id: 47, topicId: 'kk8', domain: 'Agile Audit', q: 'Karakteristik utama pendekatan Agile Internal Audit dibanding metode audit tradisional (waterfall) adalah…', opts: ['Tidak membuat dokumentasi KKA sama sekali', 'Melaksanakan siklus iteratif pendek (sprint), adaptif terhadap perubahan risiko, & komunikasi temuan lebih cepat', 'Melarang auditor berbicara dengan auditan sampai LHP terbit', 'Hanya cocok untuk audit kas kecil', 'Mengabaikan standar mutu SAIPI'], ans: 1, exp: 'Agile Audit memecah penugasan menjadi iterasi pendek yang fokus pada risiko tertinggi dengan komunikasi berkala ke pemangku kepentingan agar nilai tambah lebih cepat dirasakan — tetap patuh pada standar profesi.', tip: 'Sangat selaras dengan konsep Agile Management!' },
+      { id: 48, topicId: 'kk8', domain: 'Regulasi 2025', q: 'Urutan 5 Level Kapabilitas APIP terbaru menurut Peraturan BPKP Nomor 6 Tahun 2025 (mencabut Perban 8/2021) adalah…', opts: ['Dasar, Menengah, Lanjut, Unggul, Paripurna', 'Rintisan, Terstruktur, Memadai, Terintegrasi, Optimal', 'Rendah, Sedang, Tinggi, Sangat Tinggi, Ekstrem', 'Ad-hoc, Terkelola, Terdefinisi, Terukur, Optimal', 'Awal, Berkembang, Mapan, Mandiri, Sempurna'], ans: 1, exp: 'Perban BPKP 6/2025 menetapkan 5 level: (1) Rintisan, (2) Terstruktur, (3) Memadai, (4) Terintegrasi, (5) Optimal. Level 3 menjadi titik wajib pengawasan berbasis risiko & penjaminan kualitas.', tip: 'Jebakan 2026: jangan tertukar dengan sebutan level SPIP!' },
+      { id: 49, topicId: 'kk8', domain: 'Data Analytics', q: 'Dengan bantuan Teknik Audit Berbantuan Komputer (TABK) dan Data Analytics dalam audit penggajian/PBJ, perubahan signifikan yang terjadi adalah…', opts: ['Auditor tidak lagi memerlukan pertimbangan profesional (professional judgment)', 'Auditor dapat menganalisis 100% populasi transaksi untuk menemukan pola anomali/fraud lebih akurat', 'Pengujian fisik dan konfirmasi menjadi ilegal', 'Biaya audit pasti naik 10 kali lipat', 'Seluruh laporan keuangan otomatis bebas salah saji'], ans: 1, exp: 'TABK/data analytics memperluas cakupan dari sampling kecil ke 100% populasi data untuk mendeteksi duplikasi, pola ganjil, atau outlier — namun professional judgment auditor tetap vital untuk menyimpulkan.', tip: 'Teknologi adalah penguat analisis, bukan pengganti pertimbangan profesional.' },
+      { id: 50, topicId: 'kk8', domain: 'Standar Global', q: 'Alasan utama AAIPI merevitalisasi standar audit nasional dan BPKP merombak Perban Kapabilitas APIP pada 2025–2026 adalah menyesuaikan terhadap berlakunya standar global terbaru yaitu…', opts: ['Basel II Perbankan', 'Global Internal Audit Standards (GIAS) 2024 dari IIA', 'PSAK 71 Instrumen Keuangan', 'ISO 9001 versi 2000', 'Cosmetics GMP Standard'], ans: 1, exp: 'IIA menerbitkan Global Internal Audit Standards (GIAS) pada 9 Januari 2024 dan memberlakukannya secara global sejak 9 Januari 2025 (5 domain, 15 prinsip, 52 standar). BPKP sudah merujuk GIAS 2024 dalam Perban 6/2025 dan AAIPI sedang memfinalisasi revisi SAIPI.', tip: 'Pengetahuan mutakhir 2025–2026 ini bikin Anda unggul di soal isu terkini!' }
+    ];
+
+    // =========================================================================
+    // DATA: LAB B — CROSS-DOMAIN 5-ELEMENT FINDING CASES
+    // =========================================================================
+    const LAB_CASES = [
+      {
+        id: 'pbj', label: 'PBJ Konstruksi',
+        scenario: 'Pemeriksaan fisik pembangunan saluran drainase senilai Rp2,4 miliar menemukan volume beton terpasang kurang 18% dari gambar kontrak, namun BAST telah ditandatangani 100% dan dana telah cair penuh. PPK mengaku tidak membawa alat ukur saat serah terima dan mempercayai laporan mandor penyedia.',
+        elements: {
+          Kondisi: 'Volume beton terpasang kurang 18% dari kontrak, namun BAST & pembayaran telah 100%.',
+          Kriteria: 'Peraturan PBJ Pemerintah & klausul kontrak yang mewajibkan pembayaran sesuai prestasi pekerjaan terverifikasi.',
+          Sebab: 'PPK/Tim pemeriksa tidak melakukan pengukuran fisik independen saat serah terima dan hanya mengandalkan laporan penyedia.',
+          Akibat: 'Kelebihan pembayaran / potensi kerugian keuangan negara/daerah senilai selisih 18% volume.',
+          Rekomendasi: 'Menyetor kelebihan pembayaran ke kas negara/daerah sesuai perhitungan ahli teknis & mewajibkan checklist pengukuran fisik independen sebelum BAST.'
+        },
+        evidence: 'Terkuat: Pengukuran fisik lapangan bersama tenaga ahli teknis & uji mutu/core drill + foto berkoordinat. Terlemah: pengakuan lisan mandor penyedia.'
+      },
+      {
+        id: 'bansos', label: 'Program Bansos',
+        scenario: 'Pencocokan data penerima bantuan pangan (data analytics) menemukan 340 NIK terdaftar ganda lintas kelurahan dan 85 penerima terdata sudah meninggal dunia di data kependudukan. Dinas masih menggunakan basis data tahun lalu tanpa rekonsiliasi berkala.',
+        elements: {
+          Kondisi: '340 NIK ganda & 85 penerima meninggal dunia tetap tercatat dalam daftar penyaluran bansos.',
+          Kriteria: 'Pedoman teknis penyaluran bansos yang mensyaratkan validitas & ketepatan sasaran penerima (pemadanan data Dukcapil).',
+          Sebab: 'Tidak ada rekonsiliasi/pemutakhiran berkala antara basis data dinas dengan data kependudukan & belum ada kontrol validasi otomatis NIK ganda.',
+          Akibat: 'Penyaluran bantuan tidak tepat sasaran & berpotensi mengurangi jatah warga miskin yang berhak.',
+          Rekomendasi: 'Validasi & pembersihan data penerima bersama Dukcapil serta terapkan validasi otomatis anti-duplikasi NIK sebelum SP2D/distribusi.'
+        },
+        evidence: 'Terkuat: Hasil rekonsiliasi elektronik populasi penuh (data Dukcapil vs daftar salur) & konfirmasi lapangan sampel. Terlemah: daftar cetak lama tanpa tanda tangan verifikasi.'
+      },
+      {
+        id: 'ti', label: 'Keamanan TI',
+        scenario: 'Audit TI pada aplikasi pengelolaan keuangan menemukan 14 akun pegawai yang sudah mutasi/pensiun masih berstatus aktif dengan hak akses “Approver”. Selain itu, password tidak diatur kedaluwarsa dan tidak ada reviu hak akses tahunan.',
+        elements: {
+          Kondisi: '14 akun pegawai mutasi/pensiun masih aktif memiliki hak akses tingkat Approver pada sistem keuangan.',
+          Kriteria: 'Kebijakan Keamanan Informasi & unsur Kegiatan Pengendalian TI PP 60/2008 (pembatasan akses sesuai tanggung jawab aktif).',
+          Sebab: 'Tidak ada prosedur offboarding terintegrasi antara bagian SDM/kepegawaian dan admin TI serta tidak dilakukan reviu berkala daftar user.',
+          Akibat: 'Risiko tinggi akses tidak sah, manipulasi persetujuan transaksi, & hilangnya jejak pertanggungjawaban (non-repudiation).',
+          Rekomendasi: 'Nonaktifkan segera 14 akun tersebut, buat SOP sinkronisasi mutasi SDM–TI maksimal 1×24 jam, & jadwalkan reviu akses semesteran.'
+        },
+        evidence: 'Terkuat: Ekstraksi langsung log sistem & daftar user aktif (database asli) disandingkan SK mutasi/pensiun SDM. Terlemah: jawaban lisan admin TI bahwa “rasanya sudah aman”.'
+      },
+      {
+        id: 'kinerja', label: 'Kinerja 3E / Aset',
+        scenario: 'Rumah sakit daerah membeli alat CT-Scan senilai Rp12 miliar, namun selama 18 bulan alat tersebut belum bisa digunakan karena ruang bunker radiasi belum dibangun dan belum ada tenaga operator bersertifikat. Akibatnya pasien tetap dirujuk ke RS swasta luar daerah.',
+        elements: {
+          Kondisi: 'Alat CT-Scan Rp12 miliar menganggur (idle) selama 18 bulan sejak diterima.',
+          Kriteria: 'Prinsip perencanaan & pengelolaan BMD/anggaran yang efektif dan efisien serta standar kesiapan sarana sebelum pengadaan.',
+          Sebab: 'Perencanaan pengadaan tidak disinkronkan dengan kesiapan gedung penunjang maupun ketersediaan/pelatihan SDM operator.',
+          Akibat: 'Pemborosan/aset tidak memberi nilai manfaat (efektivitas rendah), potensi penurunan masa garansi, & layanan pasien tidak membaik.',
+          Rekomendasi: 'Percepat penyelesaian ruang radiasi & pelatihan sertifikasi operator, serta terapkan gerbang verifikasi kesiapan (readiness check) sebelum pengadaan aset besar.'
+        },
+        evidence: 'Terkuat: Inspeksi fisik alat di gudang/ruang, dokumen kontrak/garansi, daftar sertifikasi SDM, & data rujukan pasien. Terlemah: rencana kerja verbal direktur tanpa jadwal anggaran.'
+      }
+    ];
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    const topicMap = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+    function updateKPIs() {
+      const totalTasks = ROADMAP.reduce((a, w) => a + w.tasks.length, 0);
+      const doneTasks = Object.values(state.roadmapDone).filter(Boolean).length;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+      document.getElementById('kpi-roadmap').textContent = `${pct}%`;
+
+      const knownCount = FLASHCARDS.filter(c => state.fcStatus[c.id] === 'know').length;
+      document.getElementById('kpi-flash').textContent = `${knownCount}/${FLASHCARDS.length}`;
+
+      if (state.catHistory.length > 0) {
+        const last = state.catHistory[state.catHistory.length - 1];
+        document.getElementById('kpi-cat').textContent = `${Math.round((last.score / last.total) * 100)}%`;
+      } else {
+        document.getElementById('kpi-cat').textContent = '—';
+      }
+    }
+
+    // =========================================================================
+    // TABS
+    // =========================================================================
+    const tabs = ['roadmap', 'cheatsheet', 'flashcard', 'cat', 'lab'];
+    function switchTab(target) {
+      tabs.forEach(t => {
+        const btn = document.querySelector(`.tab-btn[data-tab="${t}"]`);
+        const sec = document.getElementById(`view-${t}`);
+        if (t === target) {
+          btn.setAttribute('aria-selected', 'true');
+          sec.classList.remove('hidden');
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          sec.classList.add('hidden');
+        }
+      });
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // VIEW 1: ROADMAP
+    // =========================================================================
+    let activeMonth = 'all';
+    function renderRoadmap() {
+      const grid = document.getElementById('roadmap-grid');
+      const weeks = activeMonth === 'all' ? ROADMAP : ROADMAP.filter(w => String(w.month) === String(activeMonth));
+      grid.innerHTML = weeks.map(w => {
+        const doneInWeek = w.tasks.filter(t => state.roadmapDone[t.id]).length;
+        const allDone = doneInWeek === w.tasks.length;
+        return `
+          <div class="bg-[var(--content)] border ${allDone ? 'border-[var(--success)]' : 'border-[var(--card-border)]'} rounded-xl p-4 space-y-2.5 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-medium text-[var(--muted-foreground)]">Bulan ${w.month} &bull; Minggu ${w.week}</div>
+                <div class="text-sm font-semibold text-[var(--foreground)]">${esc(w.topic)}</div>
+              </div>
+              <span class="text-xs font-mono tnum px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] ${allDone ? 'text-[var(--success)] font-semibold' : 'text-[var(--muted-foreground)]'}">${doneInWeek}/${w.tasks.length}</span>
+            </div>
+            <div class="space-y-2 pt-1">
+              ${w.tasks.map(t => `
+                <label class="flex items-start gap-2 text-xs leading-relaxed cursor-pointer">
+                  <input type="checkbox" data-task-id="${t.id}" ${state.roadmapDone[t.id] ? 'checked' : ''} class="mt-0.5 shrink-0 w-3.5 h-3.5 rounded" />
+                  <span class="${state.roadmapDone[t.id] ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${esc(t.text)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('input[data-task-id]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.roadmapDone[cb.dataset.taskId] = cb.checked;
+          saveState();
+          renderRoadmap();
+        });
+      });
+
+      const totalTasks = ROADMAP.reduce((a, w) => a + w.tasks.length, 0);
+      const doneTasks = Object.values(state.roadmapDone).filter(Boolean).length;
+      document.getElementById('roadmap-count').textContent = `${doneTasks} / ${totalTasks} tugas selesai`;
+      document.getElementById('roadmap-bar').style.width = `${Math.round((doneTasks / totalTasks) * 100)}%`;
+    }
+
+    document.querySelectorAll('.month-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMonth = btn.dataset.month;
+        document.querySelectorAll('.month-filter').forEach(b => {
+          const active = b.dataset.month === activeMonth;
+          b.className = `month-filter px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer whitespace-nowrap ${
+            active
+              ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]'
+          }`;
+        });
+        renderRoadmap();
+      });
+    });
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      if (confirm('Hapus semua progres roadmap, flashcard, dan riwayat CAT?')) {
+        state = { roadmapDone: {}, fcStatus: {}, catHistory: [], wrongIds: [] };
+        saveState();
+        renderRoadmap();
+        renderFlashcard();
+        renderCatHistory();
+      }
+    });
+
+    // =========================================================================
+    // VIEW 2: CHEATSHEET
+    // =========================================================================
+    let selectedTopicId = TOPICS[0].id;
+    function renderCheatsheet() {
+      const q = (document.getElementById('cs-search').value || '').toLowerCase().trim();
+      const grp = document.getElementById('cs-group').value;
+
+      const filtered = TOPICS.filter(t => {
+        if (grp !== 'all' && t.group !== grp) return false;
+        if (!q) return true;
+        const hay = [t.title, t.code, t.bridge, t.domains, ...t.regs, ...t.summary, ...t.traps].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      const listEl = document.getElementById('cs-list');
+      const detailEl = document.getElementById('cs-detail');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="p-4 text-xs text-[var(--muted-foreground)] bg-[var(--card)] border border-[var(--border)] rounded-xl">Tidak ada topik cocok dengan pencarian.</div>`;
+        detailEl.innerHTML = `<div class="text-sm text-[var(--muted-foreground)]">Coba kata kunci lain seperti <code class="px-1 rounded bg-[var(--content)]">SPIP</code>, <code class="px-1 rounded bg-[var(--content)]">KKA</code>, <code class="px-1 rounded bg-[var(--content)]">GIAS</code>, atau <code class="px-1 rounded bg-[var(--content)]">fraud</code>.</div>`;
+        return;
+      }
+
+      if (!filtered.some(t => t.id === selectedTopicId)) {
+        selectedTopicId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const active = t.id === selectedTopicId;
+        return `
+          <button data-cs-id="${t.id}" class="w-full text-left p-3.5 rounded-xl border transition cursor-pointer ${
+            active
+              ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+              : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:opacity-90'
+          }">
+            <div class="text-xs opacity-80 font-mono">${esc(t.code)} &bull; ${t.group === 'KU' ? 'Kemampuan Umum' : 'Kemampuan Khusus'}</div>
+            <div class="text-sm font-semibold mt-0.5 leading-snug">${esc(t.title)}</div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('button[data-cs-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedTopicId = btn.dataset.csId;
+          renderCheatsheet();
+        });
+      });
+
+      const t = topicMap[selectedTopicId];
+      detailEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="space-y-1 pb-3 border-b border-[var(--card-border)]">
+            <div class="text-xs font-mono text-[var(--muted-foreground)]">${esc(t.code)} &bull; ${t.group === 'KU' ? 'Kemampuan Umum' : 'Kemampuan Khusus'}</div>
+            <h3 class="text-lg sm:text-xl font-bold text-[var(--foreground)]">${esc(t.title)}</h3>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${t.regs.map(r => `<span class="text-xs px-2.5 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[var(--foreground)]">${esc(r)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5 text-sm">
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-1">Jembatan dari Ilmu Manajemen</div>
+            <p class="text-[var(--foreground)]">${esc(t.bridge)}</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-sm font-semibold text-[var(--foreground)]">Rangkuman Inti Wajib Kuasai</div>
+            <ul class="space-y-1.5 text-sm text-[var(--foreground)] list-disc pl-5 leading-relaxed">
+              ${t.summary.map(s => `<li>${esc(s)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3.5 text-sm space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Penerapan Lintas Bidang</div>
+            <p class="text-[var(--foreground)]">${esc(t.domains)}</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--warning)]">Jebakan Soal CAT yang Sering Muncul</div>
+            <ul class="space-y-1 text-xs sm:text-sm text-[var(--muted-foreground)] list-disc pl-5">
+              ${t.traps.map(tr => `<li>${esc(tr)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="pt-2 flex flex-wrap gap-2">
+            <button id="cs-jump-cat" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">
+              Latih 5 Soal Topik Ini &rarr;
+            </button>
+            <button id="cs-jump-fc" class="px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer hover:opacity-90">
+              Buka Flashcard Topik Ini
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('cs-jump-cat').addEventListener('click', () => {
+        switchTab('cat');
+        document.getElementById('cat-practice-topic').value = t.id;
+        startQuiz('practice', t.id);
+      });
+      document.getElementById('cs-jump-fc').addEventListener('click', () => {
+        switchTab('flashcard');
+        document.getElementById('fc-filter').value = t.code;
+        rebuildDeck();
+      });
+    }
+
+    document.getElementById('cs-search').addEventListener('input', renderCheatsheet);
+    document.getElementById('cs-group').addEventListener('change', renderCheatsheet);
+
+    // =========================================================================
+    // VIEW 3: FLASHCARDS
+    // =========================================================================
+    let fcDeck = [...FLASHCARDS];
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    function initFlashcardFilters() {
+      const sel = document.getElementById('fc-filter');
+      TOPICS.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.code;
+        opt.textContent = `${t.code}: ${t.title.slice(0, 26)}`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function rebuildDeck() {
+      const mode = document.getElementById('fc-filter').value;
+      if (mode === 'all') fcDeck = [...FLASHCARDS];
+      else if (mode === 'review') fcDeck = FLASHCARDS.filter(c => state.fcStatus[c.id] === 'review');
+      else fcDeck = FLASHCARDS.filter(c => c.topic === mode);
+      fcIdx = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const inner = document.getElementById('fc-inner');
+      inner.classList.toggle('is-flipped', fcFlipped);
+
+      const knownAll = FLASHCARDS.filter(c => state.fcStatus[c.id] === 'know').length;
+      document.getElementById('fc-mastered-label').textContent = `${knownAll}/${FLASHCARDS.length} hafal`;
+      document.getElementById('fc-bar').style.width = `${Math.round((knownAll / FLASHCARDS.length) * 100)}%`;
+
+      if (fcDeck.length === 0) {
+        document.getElementById('fc-meta').textContent = '0 / 0';
+        document.getElementById('fc-topic-front').textContent = 'Kosong';
+        document.getElementById('fc-status-front').textContent = '';
+        document.getElementById('fc-front-text').textContent = 'Belum ada kartu yang ditandai “Perlu Ulang”. Bagus!';
+        document.getElementById('fc-back-text').textContent = 'Ganti filter ke “Semua Topik” untuk lanjut belajar.';
+        document.getElementById('fc-ref-back').textContent = '';
+        document.getElementById('fc-tip-back').textContent = '';
+        return;
+      }
+
+      if (fcIdx >= fcDeck.length) fcIdx = 0;
+      if (fcIdx < 0) fcIdx = fcDeck.length - 1;
+      const card = fcDeck[fcIdx];
+      const st = state.fcStatus[card.id];
+      document.getElementById('fc-meta').textContent = `Kartu ${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById('fc-topic-front').textContent = card.topic;
+      document.getElementById('fc-topic-back').textContent = `${card.topic} — Jawaban`;
+      document.getElementById('fc-status-front').textContent =
+        st === 'know' ? '✓ Sudah Hafal' : st === 'review' ? '↻ Perlu Ulang' : 'Belum ditandai';
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-text').textContent = card.back;
+      document.getElementById('fc-ref-back').textContent = card.ref;
+      document.getElementById('fc-tip-back').textContent = `Tip: ${card.tip}`;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-inner').classList.toggle('is-flipped', fcFlipped);
+    }
+
+    document.getElementById('fc-card-wrap').addEventListener('click', flipCard);
+    document.getElementById('fc-filter').addEventListener('change', rebuildDeck);
+    document.getElementById('fc-shuffle').addEventListener('click', () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIdx = 0; fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById('fc-prev').addEventListener('click', () => { fcIdx--; fcFlipped = false; renderFlashcard(); });
+    document.getElementById('fc-next').addEventListener('click', () => { fcIdx++; fcFlipped = false; renderFlashcard(); });
+    document.getElementById('fc-mark-know').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      state.fcStatus[fcDeck[fcIdx].id] = 'know';
+      saveState();
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+    document.getElementById('fc-mark-review').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      state.fcStatus[fcDeck[fcIdx].id] = 'review';
+      saveState();
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (document.getElementById('view-flashcard').classList.contains('hidden')) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+      else if (e.code === 'ArrowRight') { fcIdx++; fcFlipped = false; renderFlashcard(); }
+      else if (e.code === 'ArrowLeft') { fcIdx--; fcFlipped = false; renderFlashcard(); }
+    });
+
+    // =========================================================================
+    // VIEW 4: SIMULASI CAT SKB
+    // =========================================================================
+    let quiz = {
+      active: false, mode: 'practice', items: [], idx: 0,
+      answers: {}, doubts: {}, timerSec: 0, timerId: null
+    };
+
+    function initCatSetup() {
+      const sel = document.getElementById('cat-practice-topic');
+      sel.innerHTML = `<option value="all">Semua Topik (50 Soal Berurutan)</option>` +
+        TOPICS.map(t => `<option value="${t.id}">${esc(t.code)}: ${esc(t.title)} (5 Soal)</option>`).join('');
+      renderCatHistory();
+    }
+
+    function renderCatHistory() {
+      const box = document.getElementById('cat-history-box');
+      const txt = document.getElementById('cat-history-text');
+      if (state.catHistory.length === 0 && state.wrongIds.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      const last = state.catHistory[state.catHistory.length - 1];
+      const msg = last
+        ? `Terakhir: <strong>${esc(last.mode)}</strong> &mdash; Skor <strong>${last.score}/${last.total} (${Math.round((last.score / last.total) * 100)}%)</strong> pada ${esc(last.date)}. Error log saat ini: <strong>${state.wrongIds.length} soal</strong>.`
+        : `Error log saat ini: <strong>${state.wrongIds.length} soal</strong>.`;
+      txt.innerHTML = msg;
+      document.getElementById('btn-open-errorlog').classList.toggle('hidden', state.wrongIds.length === 0);
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function stopTimer() {
+      if (quiz.timerId) { clearInterval(quiz.timerId); quiz.timerId = null; }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startQuiz(mode, param) {
+      stopTimer();
+      let pool = [];
+      if (mode === 'practice') {
+        pool = param === 'all' ? [...QUESTIONS] : QUESTIONS.filter(q => q.topicId === param);
+      } else if (mode === 'errorlog') {
+        pool = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+        mode = 'practice';
+      } else {
+        const size = Number(param);
+        pool = shuffleArr(QUESTIONS).slice(0, size);
+      }
+      if (pool.length === 0) return;
+
+      quiz = {
+        active: true, mode, items: pool, idx: 0,
+        answers: {}, doubts: {},
+        timerSec: mode === 'exam' ? pool.length * 60 : 0,
+        timerId: null
+      };
+
+      document.getElementById('cat-setup').classList.add('hidden');
+      document.getElementById('cat-result').classList.add('hidden');
+      document.getElementById('cat-active').classList.remove('hidden');
+
+      const timerEl = document.getElementById('cat-timer');
+      if (mode === 'exam') {
+        timerEl.classList.remove('hidden');
+        timerEl.textContent = formatTime(quiz.timerSec);
+        quiz.timerId = setInterval(() => {
+          quiz.timerSec--;
+          timerEl.textContent = formatTime(Math.max(0, quiz.timerSec));
+          if (quiz.timerSec <= 0) finishQuiz();
+        }, 1000);
+      } else {
+        timerEl.classList.add('hidden');
+      }
+
+      document.getElementById('cat-mode-badge').textContent = mode === 'exam' ? 'Try Out CAT' : 'Mode Latihan';
+      renderQuizQuestion();
+    }
+
+    function renderQuizGrid() {
+      const grid = document.getElementById('cat-grid');
+      grid.innerHTML = quiz.items.map((item, i) => {
+        const isCurrent = i === quiz.idx;
+        const hasAns = quiz.answers[item.id] !== undefined;
+        const isDoubt = !!quiz.doubts[item.id];
+        let cls = 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]';
+        if (isDoubt) cls = 'bg-[var(--warning)] text-[var(--primary-foreground)] border-[var(--warning)]';
+        else if (hasAns) cls = 'bg-[var(--success)] text-[var(--primary-foreground)] border-[var(--success)]';
+        return `<button data-qidx="${i}" class="h-9 rounded-lg text-xs font-mono tnum font-semibold border cursor-pointer transition ${cls} ${isCurrent ? 'ring-2 ring-[var(--primary)] ring-offset-1 ring-offset-[var(--card)]' : ''}">${i + 1}</button>`;
+      }).join('');
+
+      grid.querySelectorAll('button[data-qidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quiz.idx = Number(btn.dataset.qidx);
+          renderQuizQuestion();
+        });
+      });
+    }
+
+    function renderQuizQuestion() {
+      const item = quiz.items[quiz.idx];
+      const topic = topicMap[item.topicId];
+      document.getElementById('cat-topic-badge').textContent = topic.code;
+      document.getElementById('cat-domain-badge').textContent = item.domain;
+      document.getElementById('cat-q-num').textContent = `Soal ${quiz.idx + 1} dari ${quiz.items.length}`;
+      document.getElementById('cat-q-text').textContent = item.q;
+
+      const selected = quiz.answers[item.id];
+      const showExp = quiz.mode === 'practice' && selected !== undefined;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const optsEl = document.getElementById('cat-options');
+      optsEl.innerHTML = item.opts.map((optText, i) => {
+        let cls = 'bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:opacity-90';
+        if (showExp) {
+          if (i === item.ans) cls = 'bg-[var(--content)] border-[var(--success)] ring-1 ring-[var(--success)] text-[var(--foreground)]';
+          else if (i === selected && selected !== item.ans) cls = 'bg-[var(--content)] border-[var(--error)] ring-1 ring-[var(--error)] text-[var(--foreground)]';
+        } else if (i === selected) {
+          cls = 'bg-[var(--primary)] border-[var(--primary)] text-[var(--primary-foreground)]';
+        }
+        return `
+          <button data-opt="${i}" class="w-full text-left px-4 py-3 rounded-xl border text-sm flex items-start gap-3 transition cursor-pointer ${cls}">
+            <span class="font-mono font-bold shrink-0">${letters[i]}.</span>
+            <span class="leading-relaxed">${esc(optText)}</span>
+          </button>
+        `;
+      }).join('');
+
+      optsEl.querySelectorAll('button[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quiz.answers[item.id] = Number(btn.dataset.opt);
+          renderQuizQuestion();
+        });
+      });
+
+      const expEl = document.getElementById('cat-explanation');
+      if (showExp) {
+        const correct = selected === item.ans;
+        expEl.classList.remove('hidden');
+        expEl.innerHTML = `
+          <div class="font-semibold ${correct ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+            ${correct ? '✓ Jawaban Benar!' : `✕ Kurang Tepat — Kunci: ${letters[item.ans]}`}
+          </div>
+          <p class="text-[var(--foreground)] leading-relaxed">${esc(item.exp)}</p>
+          <p class="text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)] pt-2"><strong>Sudut Pandang Manajemen:</strong> ${esc(item.tip)}</p>
+        `;
+      } else {
+        expEl.classList.add('hidden');
+      }
+
+      document.getElementById('cat-prev').disabled = quiz.idx === 0;
+      document.getElementById('cat-next').textContent = quiz.idx === quiz.items.length - 1 ? 'Cek Grid Soal' : 'Simpan & Lanjut →';
+      renderQuizGrid();
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      let score = 0;
+      const perTopic = {};
+      const wrongNow = [];
+      const correctNow = [];
+
+      quiz.items.forEach(item => {
+        if (!perTopic[item.topicId]) perTopic[item.topicId] = { correct: 0, total: 0 };
+        perTopic[item.topicId].total++;
+        if (quiz.answers[item.id] === item.ans) {
+          score++;
+          perTopic[item.topicId].correct++;
+          correctNow.push(item.id);
+        } else {
+          wrongNow.push(item.id);
+        }
+      });
+
+      // Update error log
+      const wrongSet = new Set(state.wrongIds);
+      correctNow.forEach(id => wrongSet.delete(id));
+      wrongNow.forEach(id => wrongSet.add(id));
+      state.wrongIds = Array.from(wrongSet);
+
+      const d = new Date();
+      const dateStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      state.catHistory.push({
+        date: dateStr,
+        mode: quiz.mode === 'exam' ? `Try Out (${quiz.items.length} Soal)` : `Latihan (${quiz.items.length} Soal)`,
+        score, total: quiz.items.length
+      });
+      if (state.catHistory.length > 10) state.catHistory.shift();
+      saveState();
+
+      document.getElementById('cat-active').classList.add('hidden');
+      document.getElementById('cat-result').classList.remove('hidden');
+
+      const pct = Math.round((score / quiz.items.length) * 100);
+      document.getElementById('res-headline').textContent = `Skor: ${score} / ${quiz.items.length} (${pct}%)`;
+      document.getElementById('res-sub').textContent = pct >= 80
+        ? 'Sangat kuat! Pertahankan ritme dan berfokus pada soal yang masih salah.'
+        : pct >= 60
+        ? 'Pondasi sudah bagus — fokus perdalam topik dengan persentase di bawah 70%.'
+        : 'Masih tahap pemanasan — baca kembali Cheatsheet dan ulangi Flashcard untuk topik terlemah.';
+
+      const bd = document.getElementById('res-breakdown');
+      bd.innerHTML = Object.entries(perTopic)
+        .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))
+        .map(([tid, stat]) => {
+          const t = topicMap[tid];
+          const tp = Math.round((stat.correct / stat.total) * 100);
+          const color = tp >= 80 ? 'var(--success)' : tp >= 60 ? 'var(--warning)' : 'var(--error)';
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-[var(--foreground)]">${esc(t.code)} — ${esc(t.title)}</span>
+                <span class="font-mono tnum text-[var(--muted-foreground)]">${stat.correct}/${stat.total} (${tp}%)</span>
+              </div>
+              <div class="w-full h-2 bg-[var(--content)] rounded-full overflow-hidden border border-[var(--card-border)]">
+                <div class="h-full progress-bar" style="width:${tp}%; background-color:${color}"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      renderResultReview(false);
+    }
+
+    function renderResultReview(onlyWrong) {
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const list = onlyWrong ? quiz.items.filter(i => quiz.answers[i.id] !== i.ans) : quiz.items;
+      const el = document.getElementById('res-review-list');
+      if (list.length === 0) {
+        el.innerHTML = `<div class="text-sm text-[var(--success)] font-medium">Tidak ada jawaban salah — sempurna!</div>`;
+        return;
+      }
+      el.innerHTML = list.map((item, idx) => {
+        const userAns = quiz.answers[item.id];
+        const ok = userAns === item.ans;
+        const t = topicMap[item.topicId];
+        return `
+          <div class="bg-[var(--content)] border ${ok ? 'border-[var(--success)]' : 'border-[var(--error)]'} rounded-xl p-4 space-y-1.5 text-sm">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-[var(--muted-foreground)]">${esc(t.code)} &bull; ${esc(item.domain)}</span>
+              <span class="font-semibold ${ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${ok ? '✓ Benar' : `✕ Salah (Jawab: ${userAns !== undefined ? letters[userAns] : '-'} | Kunci: ${letters[item.ans]})`}</span>
+            </div>
+            <div class="font-medium text-[var(--foreground)]">${esc(item.q)}</div>
+            <div class="text-xs text-[var(--foreground)] leading-relaxed"><strong>Pembahasan:</strong> ${esc(item.exp)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]"><strong>Tip Manajemen:</strong> ${esc(item.tip)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('btn-start-practice').addEventListener('click', () => startQuiz('practice', document.getElementById('cat-practice-topic').value));
+    document.getElementById('btn-start-exam').addEventListener('click', () => startQuiz('exam', document.getElementById('cat-exam-size').value));
+    document.getElementById('btn-open-errorlog').addEventListener('click', () => startQuiz('errorlog'));
+    document.getElementById('cat-prev').addEventListener('click', () => { if (quiz.idx > 0) { quiz.idx--; renderQuizQuestion(); } });
+    document.getElementById('cat-next').addEventListener('click', () => { if (quiz.idx < quiz.items.length - 1) { quiz.idx++; renderQuizQuestion(); } });
+    document.getElementById('cat-doubt').addEventListener('click', () => {
+      const id = quiz.items[quiz.idx].id;
+      quiz.doubts[id] = !quiz.doubts[id];
+      renderQuizGrid();
+    });
+    document.getElementById('cat-finish').addEventListener('click', () => {
+      const unanswered = quiz.items.length - Object.keys(quiz.answers).length;
+      if (unanswered > 0 && !confirm(`Masih ada ${unanswered} soal belum dijawab. Yakin selesai sekarang?`)) return;
+      finishQuiz();
+    });
+    document.getElementById('cat-quit').addEventListener('click', () => {
+      stopTimer();
+      document.getElementById('cat-active').classList.add('hidden');
+      document.getElementById('cat-setup').classList.remove('hidden');
+      renderCatHistory();
+    });
+    document.getElementById('res-review-wrong').addEventListener('click', () => renderResultReview(true));
+    document.getElementById('res-back-setup').addEventListener('click', () => {
+      document.getElementById('cat-result').classList.add('hidden');
+      document.getElementById('cat-setup').classList.remove('hidden');
+      renderCatHistory();
+    });
+
+    // =========================================================================
+    // VIEW 5: LAB AUDIT LINTAS BIDANG
+    // =========================================================================
+    const DOMAIN_NOTES = {
+      pbj: 'Fokus uji: HPS, spesifikasi teknis, proses pemilihan, BAST & pengukuran fisik volume.',
+      bansos: 'Fokus uji: validitas data penerima (anti-duplikasi NIK), ketepatan jumlah, & waktu salur.',
+      ti: 'Fokus uji: manajemen hak akses, pemisahan lingkungan dev/prod, backup/DRP, & log transaksi.',
+      aset: 'Fokus uji: legalitas kepemilikan, pencatatan KIB, inventarisasi fisik, & pemanfaatan (idle asset).',
+      keu: 'Fokus uji: kewajaran asersi akuntansi, kelengkapan bukti SPJ, & capaian kinerja 3E.'
+    };
+    const CTRL_LABELS = { 1: '1 (Sangat Lemah)', 2: '2 (Lemah)', 3: '3 (Cukup)', 4: '4 (Kuat)', 5: '5 (Sangat Kuat)' };
+
+    function riskMeta(score) {
+      if (score >= 17) return { label: 'Ekstrem', color: 'var(--error)', action: 'Masuk prioritas #1 PKPT (Audit Kinerja/Ketaatan segera + monitoring ketat).' };
+      if (score >= 10) return { label: 'Tinggi', color: 'var(--warning)', action: 'Prioritaskan pada Audit Plan tahun berjalan (asurans berbasis risiko).' };
+      if (score >= 5) return { label: 'Sedang', color: 'var(--accent)', action: 'Jadwalkan siklus berkala atau jasa konsultansi/reviu penguatan kontrol.' };
+      return { label: 'Rendah', color: 'var(--success)', action: 'Cukup pemantauan rutin/self-assessment Lini 1 & Lini 2.' };
+    }
+
+    function renderLabMatrix() {
+      const L = Number(document.getElementById('lab-l').value);
+      const I = Number(document.getElementById('lab-i').value);
+      const C = Number(document.getElementById('lab-c').value);
+      const dom = document.getElementById('lab-domain').value;
+
+      document.getElementById('lab-l-val').textContent = L;
+      document.getElementById('lab-i-val').textContent = I;
+      document.getElementById('lab-c-val').textContent = CTRL_LABELS[C];
+
+      const inherent = L * I;
+      // Stronger control reduces effective likelihood step
+      const resL = Math.max(1, L - (C >= 5 ? 2 : C >= 3 ? 1 : 0));
+      const resI = Math.max(1, I - (C >= 4 ? 1 : 0));
+      const residual = resL * resI;
+
+      const inhMeta = riskMeta(inherent);
+      const resMeta = riskMeta(residual);
+
+      document.getElementById('lab-recommendation').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span>Inheren: <strong>${inherent} (${inhMeta.label})</strong></span>
+          <span>Residual: <strong style="color:${resMeta.color}">${residual} (${resMeta.label})</strong></span>
+        </div>
+        <p class="text-[var(--foreground)] text-xs sm:text-sm leading-relaxed"><strong>Keputusan PKPT:</strong> ${esc(resMeta.action)}</p>
+        <p class="text-xs text-[var(--muted-foreground)]"><strong>Saran Layanan:</strong> ${C <= 2 ? 'Kombinasikan <em>Consulting</em> (bantu perbaiki desain SPIP) lalu <em>Assurance</em>.' : 'Fokus <em>Assurance</em> untuk memastikan kontrol yang sudah kuat tetap efektif.'} ${esc(DOMAIN_NOTES[dom])}</p>
+      `;
+
+      const matrix = document.getElementById('lab-matrix');
+      let html = '';
+      for (let row = 5; row >= 1; row--) {
+        for (let col = 1; col <= 5; col++) {
+          const s = row * col;
+          const bg = s >= 17 ? 'rgba(220,38,38,0.22)' : s >= 10 ? 'rgba(217,119,6,0.22)' : s >= 5 ? 'rgba(59,130,246,0.18)' : 'rgba(22,163,74,0.18)';
+          const isInh = row === L && col === I;
+          const isRes = row === resL && col === resI;
+          const badges = [isInh ? 'I' : '', isRes ? 'R' : ''].filter(Boolean).join('/');
+          html += `
+            <div style="background:${bg}" class="h-12 sm:h-14 rounded-lg border ${isInh || isRes ? 'border-[var(--foreground)] ring-1 ring-[var(--foreground)]' : 'border-[var(--card-border)]'} flex flex-col items-center justify-center text-xs tnum">
+              <span class="font-semibold text-[var(--foreground)]">${s}</span>
+              ${badges ? `<span class="text-xs font-mono font-bold text-[var(--foreground)]">${badges}</span>` : ''}
+            </div>
+          `;
+        }
+      }
+      matrix.innerHTML = html;
+    }
+
+    ['lab-l', 'lab-i', 'lab-c', 'lab-domain'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderLabMatrix);
+      document.getElementById(id).addEventListener('change', renderLabMatrix);
+    });
+
+    let activeCaseId = LAB_CASES[0].id;
+    function renderLabCases() {
+      const btns = document.getElementById('lab-case-btns');
+      btns.innerHTML = LAB_CASES.map(c => `
+        <button data-cid="${c.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer ${
+          c.id === activeCaseId
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)]'
+        }">${esc(c.label)}</button>
+      `).join('');
+
+      btns.querySelectorAll('button[data-cid]').forEach(b => {
+        b.addEventListener('click', () => {
+          activeCaseId = b.dataset.cid;
+          renderLabCases();
+        });
+      });
+
+      const c = LAB_CASES.find(x => x.id === activeCaseId);
+      document.getElementById('lab-case-body').innerHTML = `
+        <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-4 text-sm leading-relaxed text-[var(--foreground)]">
+          <strong>Skenario Lapangan (${esc(c.label)}):</strong> ${esc(c.scenario)}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+          ${Object.entries(c.elements).map(([k, v]) => `
+            <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-xl p-3 space-y-1">
+              <div class="font-bold uppercase tracking-wide text-[var(--foreground)]">${esc(k)}</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${esc(v)}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="bg-[var(--content)] border border-[var(--border)] rounded-xl p-3 text-xs text-[var(--foreground)]">
+          <strong>Kualitas Bukti KKA:</strong> ${esc(c.evidence)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    loadState();
+    updateKPIs();
+    renderRoadmap();
+    renderCheatsheet();
+    initFlashcardFilters();
+    renderFlashcard();
+    initCatSetup();
+    renderLabMatrix();
+    renderLabCases();
+  </script>
+</body>
+</html>
