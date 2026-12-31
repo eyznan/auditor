@@ -181,9 +181,45 @@
   </style>
 </head>
 <body>
-  <div id="app" class="min-h-screen flex flex-col">
+  <!-- Minimalist 3-User PIN Lock Screen -->
+  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background:var(--bg);">
+    <div class="panel w-full max-w-sm p-6 space-y-5 border-t-4 border-t-[var(--primary)]">
+      <div class="space-y-1">
+        <div class="font-mono-code text-[11px] font-medium uppercase tracking-wider text-[var(--primary)]">
+          SKB CAT BPKP 2026
+        </div>
+        <h2 class="font-serif-title text-2xl font-bold text-[var(--ink)]">Masuk Akun Belajar</h2>
+        <p class="text-xs text-[var(--muted)]">Progres roadmap, flashcard, dan skor CAT tersinkronisasi per pengguna.</p>
+      </div>
 
-    <!-- Header Editorial Terbuka (tanpa box raksasa) -->
+      <form id="auth-form" class="space-y-3.5">
+        <div class="space-y-1">
+          <label for="auth-user" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Pilih Pengguna</label>
+          <select id="auth-user" class="w-full px-3 py-2 text-sm cursor-pointer">
+            <option value="user1">User1</option>
+            <option value="user2">User2</option>
+            <option value="user3">User3</option>
+          </select>
+        </div>
+
+        <div class="space-y-1">
+          <label for="auth-pin" class="block text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">PIN</label>
+          <input id="auth-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN"
+            class="w-full px-3 py-2 text-sm font-mono-code tracking-widest" style="background:var(--paper);border:1px solid var(--border);border-radius:var(--radius-sm);" required />
+        </div>
+
+        <p id="auth-error" class="text-xs text-[var(--danger)] font-medium hidden"></p>
+
+        <button id="auth-submit" type="submit" class="btn btn-primary w-full py-2.5">
+          Buka Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="min-h-screen flex flex-col hidden">
+
+    <!-- Header Editorial Terbuka -->
     <header class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-5">
       <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
         <div class="space-y-1.5 min-w-0">
@@ -199,21 +235,28 @@
           </p>
         </div>
 
-        <!-- Ringkasan KPI kompak bergaris vertikal -->
-        <dl class="flex items-stretch divide-x divide-[var(--border)] border border-[var(--border)] bg-[var(--paper)] rounded-[var(--radius-md)] shrink-0">
-          <div class="px-4 py-2.5">
-            <dt class="text-[11px] font-medium uppercase tracking-wide text-[var(--muted)]">Roadmap</dt>
-            <dd id="kpi-roadmap" class="font-mono-code text-lg sm:text-xl font-semibold tnum text-[var(--ink)]">0%</dd>
+        <div class="flex flex-col sm:flex-row items-start sm:items-end gap-3 shrink-0">
+          <!-- Ringkasan KPI kompak bergaris vertikal -->
+          <dl class="flex items-stretch divide-x divide-[var(--border)] border border-[var(--border)] bg-[var(--paper)] rounded-[var(--radius-md)] shrink-0">
+            <div class="px-4 py-2.5">
+              <dt class="text-[11px] font-medium uppercase tracking-wide text-[var(--muted)]">Roadmap</dt>
+              <dd id="kpi-roadmap" class="font-mono-code text-lg sm:text-xl font-semibold tnum text-[var(--ink)]">0%</dd>
+            </div>
+            <div class="px-4 py-2.5">
+              <dt class="text-[11px] font-medium uppercase tracking-wide text-[var(--muted)]">Flashcard</dt>
+              <dd id="kpi-flash" class="font-mono-code text-lg sm:text-xl font-semibold tnum text-[var(--ink)]">0/36</dd>
+            </div>
+            <div class="px-4 py-2.5">
+              <dt class="text-[11px] font-medium uppercase tracking-wide text-[var(--muted)]">Skor CAT</dt>
+              <dd id="kpi-cat" class="font-mono-code text-lg sm:text-xl font-semibold tnum text-[var(--primary)]">&mdash;</dd>
+            </div>
+          </dl>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <span id="sync-status" class="font-mono-code text-[11px] text-[var(--muted)]">Belum login</span>
+            <button id="btn-logout" type="button" class="btn text-xs py-1.5 px-2.5">Ganti User</button>
           </div>
-          <div class="px-4 py-2.5">
-            <dt class="text-[11px] font-medium uppercase tracking-wide text-[var(--muted)]">Flashcard</dt>
-            <dd id="kpi-flash" class="font-mono-code text-lg sm:text-xl font-semibold tnum text-[var(--ink)]">0/36</dd>
-          </div>
-          <div class="px-4 py-2.5">
-            <dt class="text-[11px] font-medium uppercase tracking-wide text-[var(--muted)]">Skor CAT</dt>
-            <dd id="kpi-cat" class="font-mono-code text-lg sm:text-xl font-semibold tnum text-[var(--primary)]">&mdash;</dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </header>
 
@@ -233,7 +276,6 @@
 
       <!-- TAB 1: ROADMAP 12 MINGGU -->
       <section id="view-roadmap" class="space-y-6 fade-in">
-        <!-- Strip Jembatan Manajemen (tanpa 4 kartu seragam berbingkai tebal) -->
         <div class="panel-soft p-4 sm:p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-3 border-b border-[var(--border-soft)]">
             <div class="space-y-0.5">
@@ -262,7 +304,6 @@
           </div>
         </div>
 
-        <!-- Bar Progres + Filter Bulan -->
         <div class="space-y-4">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="space-y-1.5 flex-1 max-w-xl">
@@ -303,7 +344,6 @@
           </div>
         </div>
 
-        <!-- Tabel Komparasi Regulasi Lama vs Aktif -->
         <details class="panel overflow-hidden" open>
           <summary class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[var(--ink)] bg-[var(--surface-soft)] border-b border-[var(--border-soft)] cursor-pointer select-none">
             Catatan Kritis: Regulasi Lama vs Regulasi Aktif (s.d. Akhir 2026)
@@ -348,7 +388,6 @@
           </div>
         </details>
 
-        <!-- Layout Asimetris 4/8 -->
         <div id="cs-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div id="cs-list" class="lg:col-span-4 border-t border-[var(--border)] divide-y divide-[var(--border-soft)] bg-[var(--paper)] border border-[var(--border)] rounded-[var(--radius-md)] overflow-hidden"></div>
           <article id="cs-detail" class="lg:col-span-8 panel p-5 sm:p-7"></article>
@@ -384,10 +423,8 @@
             </div>
           </div>
 
-          <!-- Flip Card -->
           <div class="perspective cursor-pointer select-none" id="fc-card-wrap" tabindex="0" role="button" aria-label="Balik flashcard">
             <div id="fc-inner" class="flip-inner">
-              <!-- Front -->
               <div class="flip-face panel p-6 sm:p-9 flex flex-col justify-between border-t-4 border-t-[var(--primary)]">
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <span id="fc-topic-front" class="font-mono-code font-semibold px-2 py-0.5 rounded-[3px] bg-[var(--primary-soft)] text-[var(--primary)]">KU #1</span>
@@ -396,7 +433,6 @@
                 <div id="fc-front-text" class="font-serif-title text-xl sm:text-2xl font-semibold text-center text-[var(--ink)] leading-snug py-6"></div>
                 <div class="text-xs text-center text-[var(--muted)] font-mono-code">Klik / tekan Spasi untuk melihat jawaban</div>
               </div>
-              <!-- Back -->
               <div class="flip-face flip-back panel p-6 sm:p-9 flex flex-col justify-between border-t-4 border-t-[var(--success)] bg-[var(--surface-soft)]">
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <span id="fc-topic-back" class="font-mono-code font-semibold px-2 py-0.5 rounded-[3px] bg-[var(--success-soft)] text-[var(--success)]">Jawaban</span>
@@ -421,7 +457,6 @@
 
       <!-- TAB 4: SIMULASI CAT SKB -->
       <section id="view-cat" class="hidden space-y-5 fade-in">
-        <!-- Setup Screen -->
         <div id="cat-setup" class="max-w-4xl mx-auto space-y-6">
           <div class="space-y-1 pb-3 border-b border-[var(--border)]">
             <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-[var(--ink)]">Simulasi CAT SKB Auditor Ahli Pertama</h2>
@@ -468,7 +503,6 @@
           </div>
         </div>
 
-        <!-- Active Quiz Screen -->
         <div id="cat-active" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           <div class="lg:col-span-8 panel p-5 sm:p-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-soft)]">
@@ -515,7 +549,6 @@
           </aside>
         </div>
 
-        <!-- Result Screen -->
         <div id="cat-result" class="hidden panel p-5 sm:p-7 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-4 border-b border-[var(--border)]">
             <div class="space-y-1">
@@ -540,7 +573,6 @@
 
       <!-- TAB 5: LAB AUDIT LINTAS BIDANG -->
       <section id="view-lab" class="hidden space-y-6 fade-in">
-        <!-- Mini-Lab A -->
         <div class="panel p-5 sm:p-6 space-y-5">
           <div class="space-y-1 pb-3 border-b border-[var(--border-soft)]">
             <div class="font-mono-code text-[11px] uppercase tracking-wider text-[var(--primary)] font-semibold">Lab A &middot; Risk-Based Audit Planning</div>
@@ -604,7 +636,6 @@
           </div>
         </div>
 
-        <!-- Mini-Lab B -->
         <div class="panel p-5 sm:p-6 space-y-4">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border-soft)]">
             <div class="space-y-1">
@@ -621,30 +652,171 @@
 
     <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 border-t border-[var(--border)] text-xs text-[var(--muted)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <span>Rujukan regulasi aktif s.d. Desember 2026: PP 60/2008, Perpres 2/2025, Perban BPKP 5/2021, 5/2023, 2/2025, 3/2025, 6/2025, SAIPI 2021, KE-AIPI 2014, PP-AIPI 2018, GIAS 2024.</span>
-      <span class="font-mono-code shrink-0">Progres tersimpan lokal</span>
+      <span class="font-mono-code shrink-0">Sinkronisasi per pengguna aktif</span>
     </footer>
   </div>
 
   <script>
     // =========================================================================
-    // SAFE STORAGE WRAPPER
+    // 3-USER CROSS-DEVICE SYNC (GOOGLE APPS SCRIPT + LOCAL CACHE)
     // =========================================================================
-    const STORAGE_KEY = 'skb_auditor_bpkp_2026_v1';
-    let state = { roadmapDone: {}, fcStatus: {}, catHistory: [], wrongIds: [] };
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyiRcRrTzDqZHa1K4jgp8Z90-o6LtOWBfCyIriSG092itVsYj93TRU1YIYb5HRjpdxh/exec';
+    const SESSION_KEY = 'skb_bpkp_active_session_v1';
 
-    function loadState() {
+    const defaultState = () => ({ roadmapDone: {}, fcStatus: {}, catHistory: [], wrongIds: [] });
+    let state = defaultState();
+    let session = null; // { username, pin }
+    let syncTimer = null;
+
+    function cacheKey(username) {
+      return `skb_bpkp_2026_${username}`;
+    }
+
+    function setSyncStatus(text, isError = false) {
+      const el = document.getElementById('sync-status');
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isError ? 'var(--danger)' : 'var(--muted)';
+    }
+
+    function loadLocalCache(username) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state = Object.assign(state, JSON.parse(raw));
+        const raw = localStorage.getItem(cacheKey(username));
+        state = raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+      } catch (e) {
+        state = defaultState();
+      }
+    }
+
+    function saveLocalCache() {
+      if (!session) return;
+      try {
+        localStorage.setItem(cacheKey(session.username), JSON.stringify(state));
       } catch (e) {}
     }
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      updateKPIs();
+
+    async function callGas(payload) {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
     }
 
+    function saveState() {
+      saveLocalCache();
+      updateKPIs();
+      if (!session) return;
+
+      setSyncStatus('Menyimpan...');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(async () => {
+        try {
+          const data = await callGas({
+            action: 'save',
+            username: session.username,
+            pin: session.pin,
+            progress: state
+          });
+          if (data.ok) {
+            setSyncStatus(`Tersinkron (${session.username})`);
+          } else {
+            setSyncStatus('Gagal sinkron', true);
+          }
+        } catch (e) {
+          setSyncStatus('Offline (tersimpan lokal)', true);
+        }
+      }, 600);
+    }
+
+    function renderAllViews() {
+      updateKPIs();
+      renderRoadmap();
+      renderCheatsheet();
+      renderFlashcard();
+      renderCatHistory();
+      renderLabMatrix();
+      renderLabCases();
+    }
+
+    function showAuthScreen() {
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('auth-pin').value = '';
+    }
+
+    function showApp() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      renderAllViews();
+    }
+
+    async function loginWith(username, pin, isAuto = false) {
+      const errEl = document.getElementById('auth-error');
+      const btn = document.getElementById('auth-submit');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Memeriksa...';
+
+      try {
+        const data = await callGas({ action: 'login', username, pin });
+        if (!data.ok) {
+          if (!isAuto) {
+            errEl.textContent = data.error || 'Login gagal.';
+            errEl.classList.remove('hidden');
+          } else {
+            localStorage.removeItem(SESSION_KEY);
+            showAuthScreen();
+          }
+          return;
+        }
+
+        session = { username: data.username, pin };
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+        if (data.progress && typeof data.progress === 'object') {
+          state = Object.assign(defaultState(), data.progress);
+          saveLocalCache();
+        } else {
+          loadLocalCache(session.username);
+        }
+
+        setSyncStatus(`Tersinkron (${session.username})`);
+        showApp();
+      } catch (e) {
+        if (isAuto) {
+          session = { username, pin };
+          loadLocalCache(username);
+          setSyncStatus(`Offline (${username})`, true);
+          showApp();
+        } else {
+          errEl.textContent = 'Tidak bisa terhubung ke server sync. Cek URL Apps Script.';
+          errEl.classList.remove('hidden');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Buka Dashboard';
+      }
+    }
+
+    document.getElementById('auth-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('auth-user').value;
+      const pin = document.getElementById('auth-pin').value.trim();
+      loginWith(username, pin);
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      session = null;
+      localStorage.removeItem(SESSION_KEY);
+      state = defaultState();
+      setSyncStatus('Belum login');
+      showAuthScreen();
+    });
+
     // =========================================================================
-    // DATA: 10 MASTER TOPICS (UTUH DARI FILE ASLI)
+    // DATA: 10 MASTER TOPICS
     // =========================================================================
     const TOPICS = [
       {
@@ -1381,8 +1553,9 @@
     });
 
     document.getElementById('btn-reset-progress').addEventListener('click', () => {
-      if (confirm('Hapus semua progres roadmap, flashcard, dan riwayat CAT?')) {
-        state = { roadmapDone: {}, fcStatus: {}, catHistory: [], wrongIds: [] };
+      const label = session ? ` akun "${session.username}"` : '';
+      if (confirm(`Hapus semua progres roadmap, flashcard, dan riwayat CAT untuk${label}?`)) {
+        state = defaultState();
         saveState();
         renderRoadmap();
         renderFlashcard();
@@ -1582,6 +1755,7 @@
 
     document.addEventListener('keydown', e => {
       if (document.getElementById('view-flashcard').classList.contains('hidden')) return;
+      if (!document.getElementById('auth-screen').classList.contains('hidden')) return;
       if (['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
       if (e.code === 'Space') { e.preventDefault(); flipCard(); }
       else if (e.code === 'ArrowRight') { fcIdx++; fcFlipped = false; renderFlashcard(); }
@@ -1857,7 +2031,7 @@
           <span>Residual: <strong style="color:${resMeta.color}">${residual} (${resMeta.label})</strong></span>
         </div>
         <p class="text-[var(--ink)] text-xs sm:text-sm leading-relaxed"><strong>Keputusan PKPT:</strong> ${esc(resMeta.action)}</p>
-        <p class="text-xs text-[var(--muted-foreground)]"><strong>Saran Layanan:</strong> ${C <= 2 ? 'Kombinasikan <em>Consulting</em> (bantu perbaiki desain SPIP) lalu <em>Assurance</em>.' : 'Fokus <em>Assurance</em> untuk memastikan kontrol yang sudah kuat tetap efektif.'} ${esc(DOMAIN_NOTES[dom])}</p>
+        <p class="text-xs text-[var(--muted)]"><strong>Saran Layanan:</strong> ${C <= 2 ? 'Kombinasikan <em>Consulting</em> (bantu perbaiki desain SPIP) lalu <em>Assurance</em>.' : 'Fokus <em>Assurance</em> untuk memastikan kontrol yang sudah kuat tetap efektif.'} ${esc(DOMAIN_NOTES[dom])}</p>
       `;
 
       let html = '';
@@ -1916,15 +2090,20 @@
     // =========================================================================
     // BOOTSTRAP
     // =========================================================================
-    loadState();
-    updateKPIs();
-    renderRoadmap();
-    renderCheatsheet();
     initFlashcardFilters();
-    renderFlashcard();
     initCatSetup();
-    renderLabMatrix();
-    renderLabCases();
+
+    const savedSession = (() => {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
+      catch (e) { return null; }
+    })();
+
+    if (savedSession && savedSession.username && savedSession.pin) {
+      document.getElementById('auth-user').value = savedSession.username;
+      loginWith(savedSession.username, savedSession.pin, true);
+    } else {
+      showAuthScreen();
+    }
   </script>
 </body>
 </html>
